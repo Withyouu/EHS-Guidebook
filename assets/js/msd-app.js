@@ -1,8 +1,7 @@
 /* Topic 02: Musculoskeletal disorders interactive guide */
 document.addEventListener('DOMContentLoaded', () => {
   initChapterScrollSpy();
-  initBodyMap();
-  initTaskScreen();
+  initTaskStudio();
   initChecklist();
   initQuiz();
   initResourceFilters();
@@ -29,182 +28,153 @@ function initChapterScrollSpy() {
   sections.forEach((section) => observer.observe(section));
 }
 
-function initBodyMap() {
-  const buttons = Array.from(document.querySelectorAll('.body-region'));
-  const detail = document.getElementById('body-region-detail');
-  if (!buttons.length || !detail) return;
+function initTaskStudio() {
+  const taskButtons = Array.from(document.querySelectorAll('.task-type'));
+  const stageButtons = Array.from(document.querySelectorAll('.task-stage'));
+  const kicker = document.getElementById('task-stage-kicker');
+  const title = document.getElementById('task-stage-title');
+  const description = document.getElementById('task-stage-description');
+  const points = document.getElementById('task-stage-points');
+  const source = document.getElementById('task-stage-source');
+  if (!taskButtons.length || !stageButtons.length || !kicker || !title || !description || !points || !source) return;
 
-  const regions = {
-    back: {
-      label: '背部 · Back',
-      title: '留意搬运、姿势与任务组织的共同影响',
-      text: 'HSE 列出的相关因素包括搬抬或不便搬运、推拉、弯腰扭转、伸手够取、长时间保持同一姿势，以及高工作量或紧迫时限。既往背痛也可能增加再次出现问题的可能性。',
-      url: 'https://www.hse.gov.uk/msd/backpain/index.htm',
-      link: '查看 HSE 背痛专题 ↗',
+  const taskTypes = {
+    handling: {
+      stages: {
+        observe: {
+          title: '观察搬运任务的全过程',
+          description: '留意负荷、搬运路线、取放高度、推拉动作及任务在实际班次中的变化。',
+          points: ['是否存在不便搬运、弯腰扭转或伸手够取？', '任务频次、持续时间和工作环境如何？', '现有设备与工作方法是否适合这项任务？'],
+          source: ['HSE：Manual handling at work ↗', 'https://www.hse.gov.uk/msd/manual-handling/index.htm'],
+        },
+        listen: {
+          title: '了解执行者遇到的实际困难',
+          description: '与员工一起核实负荷如何移动、哪些环节最费力，以及任务是否因产量、空间或时限而改变。',
+          points: ['哪些环节难以控制或需要额外用力？', '工作忙碌时，搬运方式或路线会变化吗？', '员工是否提出设备、布局或流程方面的改进？'],
+          source: ['HSE：Manual handling at work ↗', 'https://www.hse.gov.uk/msd/manual-handling/index.htm'],
+        },
+        redesign: {
+          title: '优先讨论任务和工作方法的改变',
+          description: '先考虑能否避免危险的手工搬运；无法避免时，评估并降低风险，不用单一重量值判定安全。',
+          points: ['能否改变流程、布局或交付方式，减少搬运？', '机械辅助或重新布置能否减少负荷和不便姿势？', '按任务特点选择进一步评估方法并复核效果。'],
+          source: ['HSE：MSD assessment tools ↗', 'https://www.hse.gov.uk/msd/toolkit.htm'],
+        },
+      },
     },
-    upper: {
-      label: '上肢 · Upper limbs',
-      title: '重复、用力和不舒适姿势可能叠加',
-      text: '肩、臂、腕、手及颈部问题可能与反复动作、持续或过度用力、长时间无适当休息、手持动力工具、工作环境及工作组织有关。尽早报告不适，检查任务并考虑调整。',
-      url: 'https://www.hse.gov.uk/msd/uld/index.htm',
-      link: '查看 HSE 上肢疾病专题 ↗',
+    repetitive: {
+      stages: {
+        observe: {
+          title: '观察重复动作如何与用力、姿势叠加',
+          description: '检查重复动作、持续或较大用力、不舒适姿势、持续时间、休息机会、工具和环境。',
+          points: ['相似动作以什么频率和持续时间出现？', '是否需要持续用力或维持不舒适姿势？', '工具、工件位置或环境是否增加任务负担？'],
+          source: ['HSE：Upper limb disorders ↗', 'https://www.hse.gov.uk/msd/uld/index.htm'],
+        },
+        listen: {
+          title: '把员工报告与具体任务对应起来',
+          description: '尽早了解不适出现时正在做什么，并与执行者核实任务节奏、变化机会及现有工作方法。',
+          points: ['不适是否与某些任务或工作时段相关？', '员工能否改变动作、姿势或工作节奏？', '现有工具和培训是否解决了任务本身的问题？'],
+          source: ['HSE：Health monitoring and support ↗', 'https://www.hse.gov.uk/msd/health-monitoring.htm'],
+        },
+        redesign: {
+          title: '从设备、任务设计和工作组织入手',
+          description: '考虑减少重复或用力、调整工具与工作站、改变任务安排，并按任务特点选择辅助评估工具。',
+          points: ['能否改变工序、工具、工件位置或工作站？', '任务变化和休息安排是否适合实际工作？', 'ART 用于评估重复性上肢任务中的部分常见风险因素；复杂任务可能需要结合其他工具。'],
+          source: ['HSE：ART assessment tool ↗', 'https://www.hse.gov.uk/msd/uld/art/index.htm'],
+        },
+      },
     },
-    lower: {
-      label: '下肢 · Lower limbs',
-      title: '评估反复跪蹲、攀爬、搬运和久站',
-      text: 'HSE 将髋、腿、膝、踝和足部纳入下肢疾病范围。相关任务因素包括反复跪蹲、爬楼梯或梯子、重体力搬运及长时间站立；可考虑改变方法、机械辅助、任务轮换、休息或提供座位。',
-      url: 'https://www.hse.gov.uk/msd/lld/index.htm',
-      link: '查看 HSE 下肢疾病专题 ↗',
+    dse: {
+      stages: {
+        observe: {
+          title: '评估整个工作站和实际工作方式',
+          description: '观察显示屏设备、工作站布置、任务内容、姿势和使用时长，不把问题简化为单一设备或坐姿。',
+          points: ['显示器、键盘、输入设备和座椅如何布置？', '工作任务是否导致长时间保持同一姿势？', '工作日中是否有自然的任务或活动变化？'],
+          source: ['HSE：DSE workstation assessment ↗', 'https://www.hse.gov.uk/msd/dse/assessment.htm'],
+        },
+        listen: {
+          title: '结合用户反馈核实工作站是否适用',
+          description: '让 DSE 用户参与工作站评估，了解不适、使用习惯和工作中难以调整的环节。',
+          points: ['用户是否能舒适地完成实际任务？', '设备或布置是否适合个人需要？', '现有工作安排是否允许姿势或活动变化？'],
+          source: ['HSE：DSE workstations ↗', 'https://www.hse.gov.uk/msd/dse/index.htm'],
+        },
+        redesign: {
+          title: '调整工作站，并安排适当的活动变化',
+          description: '依据工作站评估处理已识别的问题；若工作中没有自然变化，安排与工作性质相适应的休息或活动变化。',
+          points: ['按评估结果调整设备和工作站布置。', '考虑任务变化、起身活动或改变姿势的机会。', '有需要时寻求进一步建议，并复核调整是否有效。'],
+          source: ['HSE：DSE work routine ↗', 'https://www.hse.gov.uk/msd/dse/work-routine.htm'],
+        },
+      },
     },
-    neck: {
-      label: '颈部 · Neck',
-      title: '检查工作站、重复动作及工作负荷',
-      text: '颈部可受工作相关 MSD 影响。上肢风险因素包括不舒适姿势、重复工作、持续用力和工作组织压力；DSE 工作还应评估整个工作站、任务和个人需要。',
-      url: 'https://www.hse.gov.uk/msd/dse/assessment.htm',
-      link: '查看 HSE DSE 工作站评估 ↗',
+    organisation: {
+      stages: {
+        observe: {
+          title: '观察工作量、节奏与任务安排',
+          description: '把身体负荷放在实际工作组织中理解，留意时限、工作节奏、自主性和员工参与改进的机会。',
+          points: ['工作量或紧迫时限是否影响任务执行方式？', '任务节奏是否留有合理的变化机会？', '员工是否能参与影响其工作的改进讨论？'],
+          source: ['HSE：MSDs at work ↗', 'https://www.hse.gov.uk/msd/msds.htm'],
+        },
+        listen: {
+          title: '听取员工对任务安排的具体反馈',
+          description: '与执行者讨论哪些工作安排造成困难，以及哪些调整在现场可行；及时处理症状报告。',
+          points: ['哪些安排会增加用力、重复或固定姿势？', '员工是否能提出并试行可行的改进？', '出现不适时，员工知道如何报告并获得支持吗？'],
+          source: ['HSE：Health monitoring and support ↗', 'https://www.hse.gov.uk/msd/health-monitoring.htm'],
+        },
+        redesign: {
+          title: '让组织层面的控制措施落到任务中',
+          description: '讨论工作量、任务分配、节奏、变化和员工参与等改进，并安排复核，确认措施在实际工作中有效。',
+          points: ['能否调整任务设计、安排或工作量？', '工作安排是否支持适当的任务变化和员工参与？', '是否计划在任务或症状变化时重新评估？'],
+          source: ['HSE：MSDs at work ↗', 'https://www.hse.gov.uk/msd/msds.htm'],
+        },
+      },
     },
   };
 
-  function selectRegion(key) {
-    const region = regions[key];
-    if (!region) return;
-    buttons.forEach((button) => {
-      const selected = button.dataset.region === key;
+  const stageLabels = {
+    observe: '观察任务 · OBSERVE',
+    listen: '听取经验 · LISTEN',
+    redesign: '讨论改进 · REDESIGN',
+  };
+  let selectedTask = 'handling';
+  let selectedStage = 'observe';
+
+  function render() {
+    const stage = taskTypes[selectedTask].stages[selectedStage];
+    taskButtons.forEach((button) => {
+      const selected = button.dataset.taskType === selectedTask;
       button.classList.toggle('is-selected', selected);
       button.setAttribute('aria-pressed', String(selected));
     });
-    document.querySelectorAll('[data-svg-region]').forEach((point) => {
-      point.classList.toggle('is-highlighted', point.dataset.svgRegion === key);
+    stageButtons.forEach((button) => {
+      const selected = button.dataset.taskStage === selectedStage;
+      button.classList.toggle('is-selected', selected);
+      button.setAttribute('aria-pressed', String(selected));
     });
-
-    detail.replaceChildren();
-    const kicker = document.createElement('span');
-    kicker.className = 'detail-kicker';
-    kicker.textContent = region.label;
-    const heading = document.createElement('h3');
-    heading.textContent = region.title;
-    const paragraph = document.createElement('p');
-    paragraph.textContent = region.text;
-    const link = document.createElement('a');
-    link.href = region.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.textContent = region.link;
-    detail.append(kicker, heading, paragraph, link);
+    kicker.textContent = stageLabels[selectedStage];
+    title.textContent = stage.title;
+    description.textContent = stage.description;
+    points.replaceChildren(...stage.points.map((text) => {
+      const item = document.createElement('li');
+      item.textContent = text;
+      return item;
+    }));
+    source.href = stage.source[1];
+    source.textContent = stage.source[0];
   }
 
-  buttons.forEach((button) => {
-    button.addEventListener('click', () => selectRegion(button.dataset.region));
+  taskButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      if (!taskTypes[button.dataset.taskType]) return;
+      selectedTask = button.dataset.taskType;
+      render();
+    });
   });
-  selectRegion('back');
-}
-
-function initTaskScreen() {
-  const checkboxes = Array.from(document.querySelectorAll('.factor-option input'));
-  const output = document.getElementById('screen-result');
-  if (!checkboxes.length || !output) return;
-
-  const factors = {
-    manual: {
-      label: '手工搬运或推拉',
-      advice: '考虑能否避免危险的手工搬运；不能避免时评估并降低风险。按任务类型查阅 MAC 或 RAPP。',
-      sources: [{ label: '手工搬运与评估工具', url: 'https://www.hse.gov.uk/msd/manual-handling/index.htm' }],
-    },
-    repeat: {
-      label: '重复动作',
-      advice: '观察频次、持续时间、用力和姿势；上肢重复性任务可参考 ART，并考虑改变任务设计。',
-      sources: [{ label: 'ART 上肢重复性任务工具', url: 'https://www.hse.gov.uk/msd/uld/art/index.htm' }],
-    },
-    posture: {
-      label: '不舒适姿势',
-      advice: '观察实际工作姿势及其产生原因；考虑工作站、工件位置、工具和工作方法的调整。',
-      sources: [{ label: '上肢疾病风险因素', url: 'https://www.hse.gov.uk/msd/uld/index.htm' }],
-    },
-    force: {
-      label: '持续或较大用力',
-      advice: '结合任务观察用力、设备和负荷情况；手工搬运任务可选择相应工具辅助评估。',
-      sources: [{ label: 'HSE MSD 工具目录', url: 'https://www.hse.gov.uk/msd/toolkit.htm' }],
-    },
-    duration: {
-      label: '持续时间或休息不足',
-      advice: '检查重复任务持续时间及工作变化机会；DSE 用户需安排休息或活动变化，安排应适合具体工作。',
-      sources: [{ label: 'DSE 工作安排与休息', url: 'https://www.hse.gov.uk/msd/dse/work-routine.htm' }],
-    },
-    environment: {
-      label: '工作环境或布置',
-      advice: '检查空间、温度、照明、地面、座椅及工作台布置是否增加负担；按观察结果确定整改措施。',
-      sources: [{ label: 'HSE MSD 风险管理', url: 'https://www.hse.gov.uk/msd/msds.htm' }],
-    },
-    organisation: {
-      label: '工作量、时限或自主性',
-      advice: '与员工讨论工作量、时限、节奏、休息与参与度；身体和心理社会因素都应纳入风险管理。',
-      sources: [{ label: 'HSE 心理社会风险因素', url: 'https://www.hse.gov.uk/msd/mac/psychosocial.htm' }],
-    },
-    individual: {
-      label: '个体需要或已有不适',
-      advice: '与员工沟通其需要并考虑个别调整；必要时寻求职业健康建议，不应仅凭筛查结果作医学判断。',
-      sources: [{ label: 'HSE 员工支持与健康监测', url: 'https://www.hse.gov.uk/msd/health-monitoring.htm' }],
-    },
-    dse: {
-      label: '显示屏设备工作',
-      advice: '若员工日常工作连续使用 DSE 达到 HSE 所述适用情形，应进行工作站评估；还要考虑任务和员工个人需要。',
-      sources: [{ label: 'DSE 工作站评估', url: 'https://www.hse.gov.uk/msd/dse/assessment.htm' }],
-    },
-  };
-
-  function render() {
-    const selected = checkboxes
-      .filter((checkbox) => checkbox.checked)
-      .map((checkbox) => factors[checkbox.value])
-      .filter(Boolean);
-
-    output.replaceChildren();
-    const label = document.createElement('span');
-    label.className = 'result-label';
-    label.textContent = '初筛提示';
-    const heading = document.createElement('h3');
-    heading.textContent = selected.length ? '已标记需进一步核查的因素' : '先观察任务，再与员工核实';
-    const intro = document.createElement('p');
-    intro.textContent = selected.length
-      ? '以下选项只表示已观察到的情形，不是风险分数或风险等级。结合任务全过程、员工反馈和现有措施完成评估。'
-      : '选择上方适用的情形。未勾选不代表没有风险；结果不形成风险等级或“安全/不安全”结论。';
-    output.append(label, heading, intro);
-
-    if (selected.length) {
-      const list = document.createElement('ul');
-      selected.forEach((factor) => {
-        const item = document.createElement('li');
-        item.textContent = `${factor.label}：${factor.advice}`;
-        list.append(item);
-      });
-      output.append(list);
-    }
-
-    const links = document.createElement('div');
-    links.className = 'result-links';
-    const toolkitLink = document.createElement('a');
-    toolkitLink.href = 'https://www.hse.gov.uk/msd/toolkit.htm';
-    toolkitLink.target = '_blank';
-    toolkitLink.rel = 'noopener noreferrer';
-    toolkitLink.textContent = 'HSE MSD 评估工具总览 ↗';
-    links.append(toolkitLink);
-    const seen = new Set([toolkitLink.href]);
-    selected.forEach((factor) => {
-      factor.sources.forEach((source) => {
-        if (seen.has(source.url)) return;
-        const link = document.createElement('a');
-        link.href = source.url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.textContent = `${source.label} ↗`;
-        links.append(link);
-        seen.add(source.url);
-      });
+  stageButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      if (!stageLabels[button.dataset.taskStage]) return;
+      selectedStage = button.dataset.taskStage;
+      render();
     });
-    output.append(links);
-  }
-
-  checkboxes.forEach((checkbox) => checkbox.addEventListener('change', render));
+  });
   render();
 }
 

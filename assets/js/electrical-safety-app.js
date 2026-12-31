@@ -1,73 +1,113 @@
 document.addEventListener('DOMContentLoaded', () => {
   const scenarios = {
     installation: {
+      index: '01',
       title: '在电气设备、机械或装置上作业',
       summary: '只有具备与任务复杂程度相称能力的人员，才能按计划实施电气作业。',
+      map: {
+        source: '电气、机械及其他相关能源',
+        route: '作业期间接触或意外重新送电',
+        boundary: '胜任人员规划隔离、验证无电并防止再送电',
+        outcome: '触电 / 电弧 / 二次伤害',
+      },
       controls: [
         '作业前识别并隔离电气、机械、液压、气动等所有相关能量源。',
         '由胜任人员确认电源已断开并验证无电；采取措施防止意外重新送电。',
         '若无法证明人员胜任，不得独立作业；需要时由胜任人员监督。'
-      ],
-      svg: ['电气设备', '隔离与验证', '防止再送电']
+      ]
     },
     overhead: {
+      index: '02',
       title: '架空电力线附近作业',
       summary: '线路即使没有被直接触碰，接近也可能发生闪络；按带电线路规划，先咨询线路所有者或 DNO（配电网络运营商）。',
+      map: {
+        source: '架空电力线',
+        route: '接近线路时可能发生闪络',
+        boundary: '咨询线路所有者 / DNO 并按其净距落实控制',
+        outcome: '电击 / 烧伤 / 设备事故',
+      },
       controls: [
         '先确认工作区、边界及通行路线是否有架空线，并咨询线路所有者。',
         '优先避免、迁改或停电；无法消除危险时，按 DNO 提供的安全净距设置隔离、通道和警示，并监督作业。',
         '设备碰线时留在驾驶室并联系 DNO、警告旁人远离；尝试驶离。若因火灾必须离开，应跳离设备，不要踩踏下车。'
-      ],
-      svg: ['架空线路', '接近 / 闪络', '电击 / 烧伤']
+      ]
     },
     excavation: {
+      index: '03',
       title: '挖掘或切割地面、墙面',
       summary: '地下电缆可能看起来像管道，不能仅凭外观判断是否带电；作业前规划并定位服务设施。',
+      map: {
+        source: '地下电缆或服务设施',
+        route: '挖掘、钻孔或切割造成损伤',
+        boundary: '查阅服务图、定位并标记，谨慎开挖',
+        outcome: '电弧 / 烧伤 / 触电',
+      },
       controls: [
         '取得并审阅地下服务图；紧急情况下无法取得资料时，按现场存在带电地下设施来作业。',
         '由受训人员按设备说明使用定位器，结合图纸定位、识别并标记电缆，施工中重复定位。',
         '采用认可的谨慎开挖方式；靠近电缆时沿侧边开挖，必要时使用绝缘手工具。'
-      ],
-      svg: ['地下电缆', '开挖损伤', '电弧 / 烧伤']
+      ]
     },
     portable: {
+      index: '04',
       title: '使用便携式或移动式电动设备',
       summary: '设备应适合用途、环境和供电条件；使用者每次使用前检查，发现损坏立即停用。',
+      map: {
+        source: '移动式电动设备或电缆故障',
+        route: '接触故障部件或设备过热',
+        boundary: '发现损坏立即停用并交由胜任人员检查',
+        outcome: '电击 / 火灾',
+      },
       controls: [
         '查看插头、电缆、外壳及过热痕迹；不得使用胶带修补的损坏电缆。',
         '潮湿或严苛环境应重新评估设备适用性；由胜任人员维修并确定检查方案。',
         'RCD 只能作为降低风险的附加措施，不能替代安全作业；跳闸表示需要检查故障。'
-      ],
-      svg: ['故障设备', '触电 / 过热', '电击 / 火灾']
+      ]
     },
     explosive: {
+      index: '05',
       title: '可能存在爆炸性环境',
       summary: '电气设备可能产生火花或热表面并点燃爆炸性环境；新作业前先进行风险评估并采取控制措施。',
+      map: {
+        source: '火花 / 热表面与可燃物',
+        route: '可燃气体、蒸气、雾滴或粉尘',
+        boundary: '评估点火风险并确认设备适用于环境',
+        outcome: '火灾 / 爆炸',
+      },
       controls: [
         '识别可燃气体、蒸气、雾滴或粉尘等可能形成爆炸性环境的场所。',
         '确保所选设备适用于具体环境，并由胜任人员检查维护。',
         'RCD 不是防止爆炸性环境点燃的措施；不要用它替代适用设备及风险控制。'
-      ],
-      svg: ['火花 / 热表面', '可燃环境', '火灾 / 爆炸']
+      ]
     }
   };
 
-  const scenarioButtons = document.querySelectorAll('.scenario-option');
-  const output = document.getElementById('scenario-output');
-  const pathLabels = document.querySelectorAll('.risk-path__label');
+  const scenarioButtons = Array.from(document.querySelectorAll('.scenario-option'));
+  const kicker = document.getElementById('scenario-kicker');
+  const title = document.getElementById('scenario-title');
+  const summary = document.getElementById('scenario-summary');
+  const source = document.getElementById('energy-source');
+  const route = document.getElementById('energy-route');
+  const boundary = document.getElementById('energy-boundary');
+  const outcome = document.getElementById('energy-outcome');
+  const controlList = document.getElementById('scenario-controls-list');
 
   function showScenario(key) {
     const scenario = scenarios[key];
-    if (!scenario || !output) return;
+    if (!scenario || !kicker || !title || !summary || !source || !route || !boundary || !outcome || !controlList) return;
 
-    output.innerHTML = `
-      <h3>${scenario.title}</h3>
-      <p>${scenario.summary}</p>
-      <ul>${scenario.controls.map((control) => `<li>${control}</li>`).join('')}</ul>
-    `;
-    pathLabels.forEach((label, index) => {
-      label.textContent = scenario.svg[index];
-    });
+    kicker.textContent = `ENERGY PATH · ${scenario.index}`;
+    title.textContent = scenario.title;
+    summary.textContent = scenario.summary;
+    source.textContent = scenario.map.source;
+    route.textContent = scenario.map.route;
+    boundary.textContent = scenario.map.boundary;
+    outcome.textContent = scenario.map.outcome;
+    controlList.replaceChildren(...scenario.controls.map((control) => {
+      const item = document.createElement('li');
+      item.textContent = control;
+      return item;
+    }));
     scenarioButtons.forEach((button) => {
       const selected = button.dataset.scenario === key;
       button.classList.toggle('is-selected', selected);
@@ -76,7 +116,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   scenarioButtons.forEach((button) => {
-    button.addEventListener('click', () => showScenario(button.dataset.scenario));
+    button.addEventListener('click', () => {
+      if (scenarios[button.dataset.scenario]) showScenario(button.dataset.scenario);
+    });
   });
   showScenario('installation');
 

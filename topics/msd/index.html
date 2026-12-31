@@ -34,7 +34,7 @@
       <nav class="nav-links" id="primary-nav" aria-label="主导航">
         <a href="../../index.html" class="nav-link">← 返回专题库</a>
         <a href="../../topics/welding/index.html" class="nav-link">01 焊接安全</a>
-        <a href="#risk-map" class="nav-link is-active">MSD 风险</a>
+        <a href="#task-studio" class="nav-link is-active">任务改进工作台</a>
       </nav>
     </div>
   </header>
@@ -76,99 +76,60 @@
     <nav class="chapter-nav" aria-label="本专题章节导航">
       <div class="container">
         <div class="chapter-nav__inner" id="chapter-nav">
-          <a href="#risk-map" class="chapter-pill is-active">1. 身体部位</a>
-          <a href="#task-check" class="chapter-pill">2. 任务筛查</a>
-          <a href="#controls" class="chapter-pill">3. 风险控制</a>
-          <a href="#checklist" class="chapter-pill">4. 现场核查</a>
-          <a href="#quiz" class="chapter-pill">5. 情景自测</a>
-          <a href="#resources" class="chapter-pill">6. 官方资源</a>
+          <a href="#task-studio" class="chapter-pill is-active">1. 任务改进工作台</a>
+          <a href="#controls" class="chapter-pill">2. 风险控制</a>
+          <a href="#checklist" class="chapter-pill">3. 现场核查</a>
+          <a href="#quiz" class="chapter-pill">4. 情景自测</a>
+          <a href="#resources" class="chapter-pill">5. 官方资源</a>
         </div>
       </div>
     </nav>
 
-    <section class="guide-section" id="risk-map">
+    <section class="guide-section" id="task-studio">
       <div class="container">
         <header class="guide-section__head">
-          <div class="section-kicker">01 · Body regions</div>
-          <h2 class="section-title">工作相关 MSD 可影响哪些部位？</h2>
-          <p class="section-lead">选择图中部位查看 HSE 所列的常见问题与相关工作风险因素。此图用于定位讨论，不用于诊断疾病。</p>
+          <div class="section-kicker">01 · Task redesign studio</div>
+          <h2 class="section-title">从任务观察，找到可以改变的工作条件</h2>
+          <p class="section-lead">选择最接近的工作类型，依次观察任务、听取执行者经验，并讨论工作设计上的改进方向。这里不计算风险分数，也不诊断健康问题。</p>
         </header>
-        <div class="body-map-layout">
-          <div class="body-map-visual">
-            <svg class="body-map-svg" viewBox="0 0 280 500" role="img" aria-labelledby="body-svg-title body-svg-desc">
-              <title id="body-svg-title">肌肉骨骼疾病身体部位示意图</title>
-              <desc id="body-svg-desc">人体轮廓标出颈肩、背部、上肢和下肢位置。请选择旁边的部位按钮查看信息。</desc>
-              <circle cx="140" cy="57" r="32" class="body-shape"/>
-              <path d="M126 88h28v26h-28zM88 121q8-10 28-10h48q20 0 28 10l-8 126q-1 12-14 12h-60q-13 0-14-12z" class="body-shape"/>
-              <path d="M91 125 51 228q-5 13 7 18 12 4 18-8l35-73M189 125l40 103q5 13-7 18-12 4-18-8l-35-73" class="body-shape"/>
-              <path d="m105 257-8 134q0 12 11 12h13q10 0 11-11l8-101 8 101q1 11 11 11h13q11 0 11-12l-8-134" class="body-shape"/>
-              <path d="M140 112v137M119 143q21 13 42 0" class="body-detail"/>
-              <circle cx="140" cy="108" r="8" class="body-point body-point--neck" data-svg-region="neck"/>
-              <circle cx="140" cy="190" r="9" class="body-point body-point--back" data-svg-region="back"/>
-              <circle cx="83" cy="162" r="8" class="body-point body-point--upper" data-svg-region="upper"/>
-              <circle cx="197" cy="162" r="8" class="body-point body-point--upper" data-svg-region="upper"/>
-              <circle cx="140" cy="340" r="9" class="body-point body-point--lower" data-svg-region="lower"/>
-            </svg>
-            <p class="body-map-caption">身体部位定位示意 · 不表示疾病严重程度</p>
-          </div>
-          <div class="body-map-content">
-            <div class="body-region-buttons" role="group" aria-label="选择身体部位">
-              <button type="button" class="body-region is-selected" data-region="back" aria-pressed="true">背部</button>
-              <button type="button" class="body-region" data-region="upper" aria-pressed="false">颈、肩、臂、腕、手</button>
-              <button type="button" class="body-region" data-region="lower" aria-pressed="false">髋、腿、膝、踝、足</button>
-              <button type="button" class="body-region" data-region="neck" aria-pressed="false">颈部</button>
-            </div>
-            <article class="body-region-detail" id="body-region-detail" aria-live="polite">
-              <span class="detail-kicker">背部 · Back</span>
-              <h3>留意搬运、姿势与任务组织的共同影响</h3>
-              <p>HSE 列出的相关因素包括搬抬或不便搬运、推拉、弯腰扭转、伸手够取、长时间保持同一姿势，以及高工作量或紧迫时限。既往背痛也可能增加再次出现问题的可能性。</p>
-              <a href="https://www.hse.gov.uk/msd/backpain/index.htm" target="_blank" rel="noopener noreferrer">查看 HSE 背痛专题 ↗</a>
-            </article>
-            <p class="source-note">资料依据：UK HSE《Musculoskeletal disorders at work》《Back pain》《Upper limb disorders》《Lower limb disorders》。本专题参考英国 HSE 资料；适用法律以作业所在地现行规定为准。</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="guide-section guide-section--alt" id="task-check">
-      <div class="container">
-        <header class="guide-section__head">
-          <div class="section-kicker">02 · Task screening</div>
-          <h2 class="section-title">任务风险因素初筛</h2>
-          <p class="section-lead">勾选观察到的情形，获取建议的进一步核查方向。初筛不会计算风险等级，也不能替代现场风险评估。</p>
-        </header>
-        <div class="task-screen-layout">
-          <div class="factor-panel">
-            <fieldset>
-              <legend>这个任务是否包含以下情况？可多选</legend>
-              <label class="factor-option"><input type="checkbox" value="manual">搬抬、承托、搬运或推拉负荷</label>
-              <label class="factor-option"><input type="checkbox" value="repeat">反复进行相似动作，尤其持续使用同一手臂</label>
-              <label class="factor-option"><input type="checkbox" value="posture">弯腰、扭转、伸手够取或不舒适姿势</label>
-              <label class="factor-option"><input type="checkbox" value="force">持续或较大的用力、长时间固定姿势</label>
-              <label class="factor-option"><input type="checkbox" value="duration">持续时间长、缺少适当休息或姿势变化</label>
-              <label class="factor-option"><input type="checkbox" value="environment">低温、照明、空间或设备布置影响作业</label>
-              <label class="factor-option"><input type="checkbox" value="organisation">高工作量、紧迫时限、低自主性或未能参与改进</label>
-              <label class="factor-option"><input type="checkbox" value="individual">人员有既往/现有不适、近期受伤或需要个别调整</label>
-              <label class="factor-option"><input type="checkbox" value="dse">日常工作持续使用电脑、笔记本电脑、平板或手机</label>
-            </fieldset>
-          </div>
-          <aside class="screen-result" id="screen-result" aria-live="polite">
-            <span class="result-label">初筛提示</span>
-            <h3>先观察任务，再与员工核实</h3>
-            <p>选择上方适用的情形。结果只提示你需要考虑的评估方向，不形成风险等级或“安全/不安全”结论。</p>
-            <div class="result-links">
-              <a href="https://www.hse.gov.uk/msd/toolkit.htm" target="_blank" rel="noopener noreferrer">HSE MSD 评估工具总览 ↗</a>
+        <div class="task-studio">
+          <aside class="task-selector panel">
+            <h3>选择任务类型</h3>
+            <p>先从实际工作出发，不按症状或个人特征给任务贴标签。</p>
+            <div class="task-type-options" role="group" aria-label="选择任务类型">
+              <button type="button" class="task-type is-selected" data-task-type="handling" aria-pressed="true">搬运、推拉</button>
+              <button type="button" class="task-type" data-task-type="repetitive" aria-pressed="false">重复性上肢任务</button>
+              <button type="button" class="task-type" data-task-type="dse" aria-pressed="false">DSE 工作站</button>
+              <button type="button" class="task-type" data-task-type="organisation" aria-pressed="false">工作节奏与组织</button>
             </div>
           </aside>
+          <div class="task-workbench">
+            <div class="task-stage-nav" role="group" aria-label="任务观察步骤">
+              <button type="button" class="task-stage is-selected" data-task-stage="observe" aria-pressed="true"><span>01</span>观察任务</button>
+              <button type="button" class="task-stage" data-task-stage="listen" aria-pressed="false"><span>02</span>听取经验</button>
+              <button type="button" class="task-stage" data-task-stage="redesign" aria-pressed="false"><span>03</span>讨论改进</button>
+            </div>
+            <article class="task-stage-detail" id="task-stage-detail" aria-live="polite">
+              <span class="detail-kicker" id="task-stage-kicker">观察任务 · OBSERVE</span>
+              <h3 id="task-stage-title">观察搬运任务的全过程</h3>
+              <p id="task-stage-description">留意负荷、搬运路线、取放高度、推拉动作及任务在实际班次中的变化。不要只观察一次或理想状态。</p>
+              <ul id="task-stage-points">
+                <li>是否存在不便搬运、弯腰扭转或伸手够取？</li>
+                <li>任务频次、持续时间和工作环境如何？</li>
+                <li>现有设备与工作方法是否适合这项任务？</li>
+              </ul>
+              <a id="task-stage-source" href="https://www.hse.gov.uk/msd/manual-handling/index.htm" target="_blank" rel="noopener noreferrer">HSE：Manual handling at work ↗</a>
+            </article>
+            <p class="task-studio-note">观察和讨论用于确定进一步评估方向；筛查工具、互动提示和员工反馈均不能单独构成完整风险评估或医学判断。</p>
+          </div>
         </div>
-        <p class="source-note">筛查因素来自 HSE MSD、手工搬运、上肢疾病及 DSE 指引；HSE 明确指出，简易筛查或专用工具可能不足以构成完整风险评估。</p>
       </div>
     </section>
 
     <section class="guide-section" id="controls">
       <div class="container">
         <header class="guide-section__head">
-          <div class="section-kicker">03 · Risk controls</div>
+          <div class="section-kicker">02 · Risk controls</div>
           <h2 class="section-title">控制重点：改变任务，而不只训练个人</h2>
           <p class="section-lead">从设计、设备和工作组织入手，控制已识别的风险；与实际执行任务的员工共同核实措施是否有效。</p>
         </header>
@@ -209,7 +170,7 @@
     <section class="guide-section guide-section--alt" id="checklist">
       <div class="container">
         <header class="guide-section__head">
-          <div class="section-kicker">04 · Workplace review</div>
+          <div class="section-kicker">03 · Workplace review</div>
           <h2 class="section-title">现场核查清单</h2>
           <p class="section-lead">结合观察、员工反馈和现有记录填写。完成状态仅保存在当前浏览器。</p>
         </header>
@@ -238,7 +199,7 @@
     <section class="guide-section" id="quiz">
       <div class="container">
         <header class="guide-section__head">
-          <div class="section-kicker">05 · Knowledge check</div>
+          <div class="section-kicker">04 · Knowledge check</div>
           <h2 class="section-title">情景自测</h2>
           <p class="section-lead">选择最合适的下一步；回答后会显示简要依据。测验用于学习，不作合规判定。</p>
         </header>
@@ -290,7 +251,7 @@
     <section class="guide-section guide-section--alt" id="resources">
       <div class="container">
         <header class="guide-section__head">
-          <div class="section-kicker">06 · Source library</div>
+          <div class="section-kicker">05 · Source library</div>
           <h2 class="section-title">官方资料与读取状态</h2>
           <p class="section-lead">内容依据英国健康与安全执行局（UK HSE）资料。列表明确区分已读取的网页正文与仅链接的 PDF；外部法律适用范围需按所在地核实。</p>
         </header>
