@@ -27,6 +27,12 @@
      - 通过设备环境与状态选择器理解风险导向的检查维护原则（不输出固定 PAT 周期）
      - 本地保存的作业前自查清单与 5 题情景自测
      - HSE 资源索引区分已读取网页与“仅收录链接 / 未读取正文”的出版物
+4. **[04 · 急救（First aid）](./topics/first-aid/index.html)**
+   - **权威依据**：[UK HSE — First aid](https://www.hse.gov.uk/firstaid/index.htm) 及工作场所急救、雇主职责、急救人员、员工与常见问题页面；《Health and Safety (First-Aid) Regulations 1981》第 3、4 条。
+   - **交互特色**：
+     - “事前配置—事件中职责—事后记录”响应链切换，展示各阶段的角色边界与核查提示
+     - 工作场所、人员与危险因素的需求评估观察框架，不输出安全等级或法定人数
+     - 本地保存的安排核查项与已读取 / 仅收录链接资源索引
 
 ## 目录结构
 
@@ -41,17 +47,21 @@ EHS-Guidebook/
 ├── assets/
 │   ├── css/
 │   │   ├── global.css          # 全局设计令牌、排版与响应式布局
+│   │   ├── first-aid.css       # 急救专题响应链与交互组件样式
 │   │   ├── electrical-safety.css # 电气安全专题交互组件与图示样式
 │   │   ├── msd.css             # 肌肉骨骼疾病专题交互组件与图谱样式
 │   │   └── welding.css         # 焊接专题交互组件与可视化样式
 │   └── js/
 │       ├── main.js             # 首页与通用交互
+│       ├── first-aid-app.js    # 急救响应链与本地核查清单交互
 │       ├── electrical-safety-app.js # 电气安全情景、清单、测验与资源筛选
 │       ├── msd-app.js          # MSD 身体图谱、任务初筛、清单、测验与资源筛选
 │       └── welding-app.js      # 焊接专题交互决策器、模拟器、清单与测验逻辑
 └── topics/
     ├── electrical-safety/
     │   └── index.html          # 专题 03：电气安全交互式指南
+    ├── first-aid/
+    │   └── index.html          # 专题 04：急救交互式指南
     ├── msd/
     │   └── index.html          # 专题 02：肌肉骨骼疾病交互式指南
     └── welding/

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>专题 04：急救（First aid）— EHS Guidebook</title>
+  <meta name="description" content="依据英国 HSE 与《Health and Safety (First-Aid) Regulations 1981》，理解工作场所急救需求评估、职责边界与事件记录。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23162026'/%3E%3Crect x='0' y='27' width='32' height='5' fill='%23C45D14'/%3E%3Ctext x='16' y='20' font-family='monospace' font-size='11' font-weight='700' text-anchor='middle' fill='%23FFFFFF'%3EEHS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/global.css">
+  <link rel="stylesheet" href="../../assets/css/first-aid.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳转到主要内容</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="../../index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">EHS</span>
+        <span class="brand-text">
+          <span class="brand-title">EHS Guidebook</span>
+          <span class="brand-sub">Topic 04 · First aid</span>
+        </span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="primary-nav">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <line x1="2" y1="4.5" x2="16" y2="4.5"></line>
+          <line x1="2" y1="9" x2="16" y2="9"></line>
+          <line x1="2" y1="13.5" x2="16" y2="13.5"></line>
+        </svg>
+      </button>
+      <nav class="nav-links" id="primary-nav" aria-label="主导航">
+        <a href="../../index.html" class="nav-link">← 返回专题库</a>
+        <a href="../../topics/welding/index.html" class="nav-link">01 焊接安全</a>
+        <a href="../../topics/msd/index.html" class="nav-link">02 肌肉骨骼疾病</a>
+        <a href="../../topics/electrical-safety/index.html" class="nav-link">03 电气安全</a>
+        <a href="#response-chain" class="nav-link is-active">04 急救安排</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="main-content">
+    <section class="aid-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="../../index.html">EHS Guidebook</a><span>/</span><span>Topic 04</span><span>/</span><span>First aid</span>
+        </nav>
+        <div class="aid-hero__layout">
+          <div>
+            <p class="section-kicker">UK HSE · Workplace arrangements</p>
+            <h1>急救<br><span>First aid at work</span></h1>
+            <p class="aid-hero__lead">急救安排要与工作场所、人员分布和实际危险相匹配。沿着“事前配置—事件中职责—事后记录”核对响应链，明确谁负责、员工如何获知，以及安排如何覆盖人员在岗期间。</p>
+          </div>
+          <aside class="aid-alert" aria-label="专题适用范围">
+            <span class="eyebrow-mono">SCOPE · GREAT BRITAIN</span>
+            <strong>本专题讲工作场所安排，不是急救操作教程。</strong>
+            <p>不提供伤病诊断或医疗处置指令，也不替代有效急救培训、现场风险评估或当地现行要求。英国海上、矿山和潜水等场景另有专门安排。</p>
+            <a href="https://www.hse.gov.uk/firstaid/offshore.htm" target="_blank" rel="noopener noreferrer">HSE：海上作业特别要求 ↗</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="aid-facts" aria-label="依据核读的基本原则">
+      <div class="container aid-facts__grid">
+        <article>
+          <span class="mono">01 / 法规框架</span>
+          <p>《Health and Safety (First-Aid) Regulations 1981》要求急救设备与设施在具体情形下适当、充分。</p>
+          <a href="https://www.legislation.gov.uk/uksi/1981/917/regulation/3" target="_blank" rel="noopener noreferrer">法规第 3 条 ↗</a>
+        </article>
+        <article>
+          <span class="mono">02 / 评估先行</span>
+          <p>急救人员、设备和设施由需求评估决定；HSE 未规定适用于所有场所的固定人数。</p>
+          <a href="https://www.hse.gov.uk/firstaid/what-employers-need-to-do.htm#needs-assessment" target="_blank" rel="noopener noreferrer">HSE：需求评估 ↗</a>
+        </article>
+        <article>
+          <span class="mono">03 / 信息可达</span>
+          <p>员工应知道急救安排，包括设备、设施与相关人员的位置。</p>
+          <a href="https://www.legislation.gov.uk/uksi/1981/917/regulation/4" target="_blank" rel="noopener noreferrer">法规第 4 条 ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <nav class="chapter-nav" aria-label="本专题章节导航">
+      <div class="container">
+        <div class="chapter-nav__inner">
+          <a href="#response-chain" class="chapter-pill is-active">响应链</a>
+          <a href="#needs-assessment" class="chapter-pill">需求评估</a>
+          <a href="#roles" class="chapter-pill">职责边界</a>
+          <a href="#workplace-review" class="chapter-pill">现场核查</a>
+          <a href="#resources" class="chapter-pill">官方资源</a>
+        </div>
+      </div>
+    </nav>
+
+    <section class="guide-section" id="response-chain">
+      <div class="container">
+        <header class="guide-section__head">
+          <p class="section-kicker">01 · Response chain</p>
+          <h2 class="section-title">从日常安排到事件复盘，逐段核对响应链</h2>
+          <p class="section-lead">选择一个阶段，查看需要谁明确职责、哪些信息或安排值得核实。这里提供讨论提示，不判断场所是否合规，也不决定应配置多少人员。</p>
+        </header>
+
+        <div class="chain-workbench">
+          <aside class="chain-index">
+            <span class="chain-index__label">选择阶段</span>
+            <div class="chain-tabs" role="group" aria-label="急救响应阶段">
+              <button type="button" class="chain-tab is-selected" data-stage="prepare" aria-pressed="true">
+                <span>01</span><span><strong>事前配置</strong><small>评估与告知</small></span>
+              </button>
+              <button type="button" class="chain-tab" data-stage="respond" aria-pressed="false">
+                <span>02</span><span><strong>事件中</strong><small>职责与联络</small></span>
+              </button>
+              <button type="button" class="chain-tab" data-stage="learn" aria-pressed="false">
+                <span>03</span><span><strong>事后复盘</strong><small>记录与改进</small></span>
+              </button>
+            </div>
+            <p class="chain-index__note">安排须结合实际工作条件与适用法规；本工具不会生成安全等级或自动配置方案。</p>
+          </aside>
+
+          <div class="chain-detail" id="chain-detail" aria-live="polite" aria-atomic="true">
+            <div class="chain-detail__head">
+              <span class="eyebrow-mono" id="chain-kicker">PHASE 01 · PREPARE</span>
+              <h3 id="chain-title">把需求评估转成清晰、可用的安排</h3>
+              <p id="chain-summary">评估现场和人员实际情况，再决定设备、设施与人员安排，并让员工知道如何获得帮助。</p>
+            </div>
+            <div class="chain-steps" id="chain-steps"></div>
+          </div>
+        </div>
+        <p class="source-note">交互依据：UK HSE 雇主急救安排、需求评估、员工告知与记录指导；《Health and Safety (First-Aid) Regulations 1981》第 3、4 条。所有场景均须由责任方结合实际情况评估。</p>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--alt" id="needs-assessment">
+      <div class="container">
+        <header class="guide-section__head">
+          <p class="section-kicker">02 · Needs assessment</p>
+          <h2 class="section-title">需求评估：同时看工作、人员与危险</h2>
+          <p class="section-lead">HSE 将急救安排与具体工作情形联系起来。以下是评估中可核实的观察维度，不是评分表或固定人数换算器。</p>
+        </header>
+        <div class="assessment-grid">
+          <article class="assessment-card">
+            <span class="assessment-card__index">A / WORKPLACE</span>
+            <h3>工作场所与作业</h3>
+            <ul>
+              <li>工作性质及需要特别安排的危险</li>
+              <li>站点位置，以及到医疗急救服务的远近</li>
+              <li>是否为共享或多租户场所</li>
+            </ul>
+          </article>
+          <article class="assessment-card assessment-card--teal">
+            <span class="assessment-card__index">B / WORKFORCE</span>
+            <h3>人员与工作模式</h3>
+            <ul>
+              <li>员工人数、分布与工作模式</li>
+              <li>急救人员或指定负责人的休假与缺勤</li>
+              <li>独自工作、外出、移动或远程工作者</li>
+            </ul>
+          </article>
+          <article class="assessment-card assessment-card--amber">
+            <span class="assessment-card__index">C / EVIDENCE</span>
+            <h3>风险与既往事件</h3>
+            <ul>
+              <li>现有危险与风险，以及事故或事件记录</li>
+              <li>是否需要额外人员、设备或急救设施</li>
+              <li>是否需要考虑公众等非雇员的安排</li>
+            </ul>
+          </article>
+        </div>
+        <aside class="assessment-note">
+          <strong>不套用通用人数表</strong>
+          <p>HSE 指出，没有适用于所有工作场所的固定急救人员数量规则。是否需要受训急救员、额外设备或急救室，应由具体需求评估决定；确认安排覆盖人员工作的时段。</p>
+          <a href="https://www.hse.gov.uk/firstaid/what-employers-need-to-do.htm#needs-assessment" target="_blank" rel="noopener noreferrer">查看 HSE 雇主评估因素 ↗</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="guide-section" id="roles">
+      <div class="container">
+        <header class="guide-section__head">
+          <p class="section-kicker">03 · Roles &amp; boundaries</p>
+          <h2 class="section-title">职责清楚，才不会把安排误当成培训</h2>
+          <p class="section-lead">不同角色承担的工作不同。让员工知道联络对象和设备位置；由受训急救员在其能力范围内行动，不能把指定负责人当作急救员。</p>
+        </header>
+        <div class="role-ledger">
+          <article class="role-row">
+            <span class="role-row__tag">EMPLOYER</span>
+            <div><h3>雇主 / 责任方</h3><p>依据工作场所、员工与风险评估急救需求；提供适当安排，并告知员工急救人员、设备和设施的位置。</p></div>
+            <a href="https://www.hse.gov.uk/firstaid/what-employers-need-to-do.htm" target="_blank" rel="noopener noreferrer">HSE 雇主职责 ↗</a>
+          </article>
+          <article class="role-row">
+            <span class="role-row__tag role-row__tag--amber">APPOINTED</span>
+            <div><h3>指定负责急救安排的人</h3><p>当需求评估表明无需急救员时，指定人员负责急救安排，例如照管设备与设施，并在需要时联系急救服务。该角色本身不等同于受训急救员。</p></div>
+            <a href="https://www.hse.gov.uk/firstaid/faqs.htm#appointed-persons" target="_blank" rel="noopener noreferrer">HSE：指定人员常见问题 ↗</a>
+          </article>
+          <article class="role-row">
+            <span class="role-row__tag role-row__tag--teal">FIRST-AIDER</span>
+            <div><h3>受训急救员</h3><p>其培训水平应与需求评估识别出的工作场所情形相适应。急救员数量没有统一硬性比例，具体安排由评估确定。</p></div>
+            <a href="https://www.hse.gov.uk/firstaid/first-aider.htm" target="_blank" rel="noopener noreferrer">HSE：急救员角色与培训 ↗</a>
+          </article>
+          <article class="role-row">
+            <span class="role-row__tag">EMPLOYEE</span>
+            <div><h3>员工</h3><p>了解本场所急救安排与联络方式。员工可考虑向雇主说明可能影响工作场所急救安排的健康需求；相关个人信息应受到保护。</p></div>
+            <a href="https://www.hse.gov.uk/firstaid/employee.htm" target="_blank" rel="noopener noreferrer">HSE：员工须知 ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--alt" id="workplace-review">
+      <div class="container">
+        <header class="guide-section__head">
+          <p class="section-kicker">04 · Workplace review</p>
+          <h2 class="section-title">现场核查：把安排与实际工作对上</h2>
+          <p class="section-lead">结合班次、工作地点和员工反馈逐项核实。勾选状态仅保存在当前浏览器，用于记下已讨论事项，不代表合规判断。</p>
+        </header>
+        <div class="review-panel">
+          <div class="review-panel__head">
+            <div>
+              <strong id="review-progress">已标记 0 / 5 项</strong>
+              <span>本地保存 · 非合规结论</span>
+            </div>
+            <button class="btn btn-secondary btn-sm" type="button" id="review-reset">清除标记</button>
+          </div>
+          <div class="review-items" id="review-items">
+            <label><input type="checkbox" data-review="assessment">已考虑工作场所、员工情况、危险与既往事件，而非只按人数决定。</label>
+            <label><input type="checkbox" data-review="coverage">已核实相关负责人和急救安排在人员实际工作的时段可用。</label>
+            <label><input type="checkbox" data-review="access">员工知道如何联络负责人，以及急救设备和设施的位置。</label>
+            <label><input type="checkbox" data-review="equipment">急救箱容易取用；内容与需求相称，并在使用后及时补充。</label>
+            <label><input type="checkbox" data-review="records">事件记录受到保密保护；必要时另行核实适用的事故报告义务。</label>
+          </div>
+          <p class="review-note">完成本清单不证明安排充分。HSE 建议将记录用于识别事件趋势并支持后续风险评估；RIDDOR 适用性需另行判断。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section" id="resources">
+      <div class="container">
+        <header class="guide-section__head">
+          <p class="section-kicker">05 · Sources &amp; limits</p>
+          <h2 class="section-title">官方依据与阅读范围</h2>
+          <p class="section-lead">本专题以英国健康与安全执行局（UK HSE）工作场所急救指导和英国法规为依据。未读取正文的 PDF / 文件不作为具体要求、数字或结论的依据。</p>
+        </header>
+        <div class="resource-groups">
+          <section class="resource-group" aria-labelledby="resource-read">
+            <h3 id="resource-read">已读取正文</h3>
+            <ul class="resource-list">
+              <li><a href="https://www.hse.gov.uk/firstaid/index.htm" target="_blank" rel="noopener noreferrer">HSE — First aid 索引</a><span>核心子页面入口</span></li>
+              <li><a href="https://www.hse.gov.uk/simple-health-safety/firstaid/index.htm" target="_blank" rel="noopener noreferrer">HSE — First aid in work</a><span>工作场所急救概览</span></li>
+              <li><a href="https://www.legislation.gov.uk/uksi/1981/917/regulation/3" target="_blank" rel="noopener noreferrer">《Health and Safety (First-Aid) Regulations 1981》第 3 条</a><span>法规 · 设备、设施与人员安排</span></li>
+              <li><a href="https://www.legislation.gov.uk/uksi/1981/917/regulation/4" target="_blank" rel="noopener noreferrer">《Health and Safety (First-Aid) Regulations 1981》第 4 条</a><span>法规 · 告知员工安排</span></li>
+              <li><a href="https://www.hse.gov.uk/firstaid/legislation.htm" target="_blank" rel="noopener noreferrer">HSE — Legislation</a><span>英国法律背景与评估说明</span></li>
+              <li><a href="https://www.hse.gov.uk/firstaid/what-employers-need-to-do.htm" target="_blank" rel="noopener noreferrer">HSE — Are you an employer?</a><span>需求评估、人员、设备、设施与记录</span></li>
+              <li><a href="https://www.hse.gov.uk/firstaid/first-aider.htm" target="_blank" rel="noopener noreferrer">HSE — Are you a first-aider?</a><span>急救员角色与培训框架</span></li>
+              <li><a href="https://www.hse.gov.uk/firstaid/employee.htm" target="_blank" rel="noopener noreferrer">HSE — Are you an employee?</a><span>员工安排与信息</span></li>
+              <li><a href="https://www.hse.gov.uk/firstaid/faqs.htm" target="_blank" rel="noopener noreferrer">HSE — First aid FAQs</a><span>指定人员、急救箱、急救室、记录等</span></li>
+              <li><a href="https://www.hse.gov.uk/firstaid/publications.htm" target="_blank" rel="noopener noreferrer">HSE — First aid publications</a><span>官方出版物索引页</span></li>
+              <li><a href="https://www.hse.gov.uk/pubns/indg214.htm" target="_blank" rel="noopener noreferrer">HSE — INDG214 网页说明</a><span>出版物简介与主题清单；未读取 PDF 正文</span></li>
+              <li><a href="https://www.hse.gov.uk/pubns/indg347.htm" target="_blank" rel="noopener noreferrer">HSE — INDG347 网页说明</a><span>出版物简介；急救操作内容不在本专题展开</span></li>
+              <li><a href="https://www.hse.gov.uk/pubns/books/l74.htm" target="_blank" rel="noopener noreferrer">HSE — L74 网页说明</a><span>法规指导简介；未读取 PDF 正文</span></li>
+              <li><a href="https://www.hse.gov.uk/pubns/geis3.htm" target="_blank" rel="noopener noreferrer">HSE — GEIS3 网页说明</a><span>培训提供者选择指导简介</span></li>
+              <li><a href="https://www.hse.gov.uk/firstaid/case-studies.htm" target="_blank" rel="noopener noreferrer">HSE — Needs assessment case studies 网页</a><span>仅网页简介；未读取案例 PDF</span></li>
+              <li><a href="https://www.hse.gov.uk/riddor/what-must-i-keep.htm" target="_blank" rel="noopener noreferrer">HSE — RIDDOR: What records do I need to keep?</a><span>记录与报告要求入口</span></li>
+              <li><a href="https://www.hse.gov.uk/firstaid/offshore.htm" target="_blank" rel="noopener noreferrer">HSE — Special requirements for offshore work</a><span>用于界定本专题范围；海上作业须另行核实</span></li>
+              <li><a href="https://www.hse.gov.uk/pubns/books/l123.htm" target="_blank" rel="noopener noreferrer">HSE — L123 offshore guidance 网页说明</a><span>特殊海上要求；不作为一般工作场所配置依据</span></li>
+              <li><a href="https://www.hse.gov.uk/pubns/books/l43.htm" target="_blank" rel="noopener noreferrer">HSE — L43 mining guidance 网页说明</a><span>矿山专门指导；不作为一般工作场所配置依据</span></li>
+              <li><a href="https://www.hse.gov.uk/pubns/ms39.htm" target="_blank" rel="noopener noreferrer">HSE — MS39 offshore training 网页说明</a><span>海上培训提供者指南；不在本专题展开</span></li>
+            </ul>
+          </section>
+          <section class="resource-group resource-group--unread" aria-labelledby="resource-unread">
+            <h3 id="resource-unread">仅收录链接 / 未读取正文</h3>
+            <ul class="resource-list">
+              <li><a href="https://www.hse.gov.uk/pubns/priced/l74.pdf" target="_blank" rel="noopener noreferrer">L74 — First aid at work: Guidance on regulations (PDF)</a><span>网页摘要已读；PDF 正文未读取</span></li>
+              <li><a href="https://www.hse.gov.uk/pubns/casestudy9.pdf" target="_blank" rel="noopener noreferrer">First-aid needs assessment case studies (PDF)</a><span>案例 PDF 正文未读取</span></li>
+              <li><a href="https://www.hse.gov.uk/pubns/indg214.pdf" target="_blank" rel="noopener noreferrer">INDG214 — First aid at work (PDF)</a><span>网页简介已读；PDF 正文未读取</span></li>
+              <li><a href="https://www.hse.gov.uk/pubns/indg347.pdf" target="_blank" rel="noopener noreferrer">INDG347 — Basic advice on first aid at work (PDF)</a><span>网页简介已读；急救操作指南正文未读取</span></li>
+              <li><a href="https://www.hse.gov.uk/pubns/geis3.pdf" target="_blank" rel="noopener noreferrer">GEIS3 — Selecting a first-aid training provider (PDF)</a><span>网页简介已读；PDF 正文未读取</span></li>
+              <li><a href="https://www.hse.gov.uk/pubns/priced/l123.pdf" target="_blank" rel="noopener noreferrer">L123 — Offshore first aid ACOP (PDF)</a><span>网页简介已读；PDF 正文未读取</span></li>
+              <li><a href="https://www.hse.gov.uk/pubns/priced/l43.pdf" target="_blank" rel="noopener noreferrer">L43 — First aid at mines ACOP (PDF)</a><span>网页简介已读；PDF 正文未读取</span></li>
+              <li><a href="https://www.hse.gov.uk/pubns/ms39.pdf" target="_blank" rel="noopener noreferrer">MS39 — Offshore training guidance (PDF)</a><span>网页简介已读；PDF 正文未读取</span></li>
+              <li><a href="https://www.hse.gov.uk/firstaid/assets/docs/current-approved-offshore-medic-and-first-aid-training-providers.xlsx" target="_blank" rel="noopener noreferrer">HSE — Offshore approved training providers (XLSX)</a><span>文件内容未解析；不作为本专题依据</span></li>
+            </ul>
+          </section>
+        </div>
+        <p class="scope-note">专题范围为英国 HSE 一般工作场所急救安排。海上、矿山、潜水等特殊领域可能适用其他法规与指导；请查阅对应官方来源。急救操作应遵循适当培训、急救服务指示及当地现行要求。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><strong>EHS Guidebook</strong> — Topic 04 · First aid</div>
+        <div class="footer-links">
+          <a href="../../index.html">返回专题库</a>
+          <a href="https://www.hse.gov.uk/firstaid/index.htm" target="_blank" rel="noopener noreferrer">UK HSE — First aid ↗</a>
+        </div>
+      </div>
+      <div class="footer-note">本站点仅供安全学习与内部交流参考，实际作业必须遵循当地现行法律法规及企业书面风险评估。</div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/first-aid-app.js"></script>
+</body>
+</html>
