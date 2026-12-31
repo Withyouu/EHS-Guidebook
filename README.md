@@ -14,6 +14,13 @@
      - 可保存进度的现场合规自查清单（`localStorage` + 打印友好）
      - 情景掌握度自测（5 题即时解析）
      - 可筛选的 HSE 官方资源索引库
+2. **[02 · 肌肉骨骼疾病（Musculoskeletal disorders）](./topics/msd/index.html)**
+   - **权威依据**：[UK HSE — Musculoskeletal disorders](https://www.hse.gov.uk/msd/index.htm) 及其关于手工搬运、DSE、背部/上下肢疾病、评估工具、法律与健康监测的核心子页面。
+   - **交互特色**：
+     - 身体部位风险图谱，查看背部、上肢、下肢与颈部相关工作因素
+     - 任务风险因素初筛提示（不输出风险等级，不替代风险评估）
+     - 风险控制原则、可保存的本地现场核查清单与情景自测
+     - HSE 评估工具与官方资源索引，明确网页正文与未读取 PDF 的状态
 
 ## 目录结构
 
@@ -28,11 +35,15 @@ EHS-Guidebook/
 ├── assets/
 │   ├── css/
 │   │   ├── global.css          # 全局设计令牌、排版与响应式布局
+│   │   ├── msd.css             # 肌肉骨骼疾病专题交互组件与图谱样式
 │   │   └── welding.css         # 焊接专题交互组件与可视化样式
 │   └── js/
 │       ├── main.js             # 首页与通用交互
+│       ├── msd-app.js          # MSD 身体图谱、任务初筛、清单、测验与资源筛选
 │       └── welding-app.js      # 焊接专题交互决策器、模拟器、清单与测验逻辑
 └── topics/
+    ├── msd/
+    │   └── index.html          # 专题 02：肌肉骨骼疾病交互式指南
     └── welding/
         └── index.html          # 专题 01：焊接安全交互式指南
 ```
