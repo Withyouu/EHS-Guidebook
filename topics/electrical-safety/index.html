@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>专题 03：电气安全交互式指南 — EHS Guidebook</title>
+  <meta name="description" content="依据英国 HSE 电气安全专题及已读取子页面整理的电气风险识别、隔离作业、架空线与地下电缆、设备维护和 PAT 交互指南。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23162026'/%3E%3Crect x='0' y='27' width='32' height='5' fill='%23C45D14'/%3E%3Ctext x='16' y='20' font-family='monospace' font-size='11' font-weight='700' text-anchor='middle' fill='%23FFFFFF'%3EEHS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/global.css">
+  <link rel="stylesheet" href="../../assets/css/electrical-safety.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳转到主要内容</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="../../index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">EHS</span>
+        <span class="brand-text">
+          <span class="brand-title">EHS Guidebook</span>
+          <span class="brand-sub">Topic 03 · Electrical Safety</span>
+        </span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="primary-nav">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <line x1="2" y1="4.5" x2="16" y2="4.5"></line>
+          <line x1="2" y1="9" x2="16" y2="9"></line>
+          <line x1="2" y1="13.5" x2="16" y2="13.5"></line>
+        </svg>
+      </button>
+      <nav class="nav-links" id="primary-nav" aria-label="主导航">
+        <a href="../../index.html" class="nav-link">← 返回专题库</a>
+        <a href="../../topics/welding/index.html" class="nav-link">01 焊接安全</a>
+        <a href="../../topics/msd/index.html" class="nav-link">02 肌肉骨骼疾病</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="main-content">
+    <section class="electrical-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="../../index.html">EHS Guidebook</a><span>/</span><span>Topic 03</span><span>/</span><span>Electrical Safety</span>
+        </nav>
+        <div class="electrical-hero__layout">
+          <div>
+            <div class="section-kicker">UK HSE · Electrical safety</div>
+            <h1>电气安全<br>Electrical Safety</h1>
+            <p class="electrical-hero__lead">
+              依据英国健康与安全执行局（UK HSE）电气安全专题及已读取子页面整理。围绕触电、烧伤、电弧、火灾与爆炸风险，聚焦安全隔离、接近架空线 / 地下电缆、设备检查维护和人员胜任能力。
+            </p>
+          </div>
+          <aside class="electrical-alert" aria-label="电气安全首要原则">
+            <div class="electrical-alert__label">STOP · ISOLATE · VERIFY</div>
+            <p><strong>不要仅凭开关状态、警示牌或“看起来已断电”开始电气作业。</strong>由胜任人员规划隔离、确认无电，并防止工作期间意外重新送电。无法确认安全时，停止作业并咨询胜任人员。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="facts-strip" aria-label="已核读的关键提示">
+      <div class="container facts-grid">
+        <div class="fact-cell">
+          <div class="fact-cell__val fact-cell__val--danger">约 50 V AC</div>
+          <div class="fact-cell__label">HSE 指出，人体接触约高于此电压可能造成多种电击伤害；风险还受潮湿、接触部位和持续时间等因素影响。<a class="source-link" href="https://www.hse.gov.uk/electricity/injuries.htm" target="_blank" rel="noopener noreferrer">来源 ↗</a></div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-cell__val fact-cell__val--teal">≤ 30 mA</div>
+          <div class="fact-cell__label">HSE 对用于降低人员电击伤害可能性的 RCD 给出的动作电流上限；RCD 仅为附加保护，不能防护所有电击。<a class="source-link" href="https://www.hse.gov.uk/electricity/electricequip.htm" target="_blank" rel="noopener noreferrer">来源 ↗</a></div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-cell__val">风险导向</div>
+          <div class="fact-cell__label">《Electricity at Work Regulations 1989》未规定所有便携设备必须每年 PAT；检查类型和频率应考虑设备、环境与既往结果。<a class="source-link" href="https://www.hse.gov.uk/electricity/faq-portable-appliance-testing.htm" target="_blank" rel="noopener noreferrer">来源 ↗</a></div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="chapter-nav" aria-label="本专题章节导航">
+      <div class="container">
+        <div class="chapter-nav__inner">
+          <a href="#scenarios" class="chapter-pill is-active">作业风险判读</a>
+          <a href="#controls" class="chapter-pill">关键控制路径</a>
+          <a href="#maintenance" class="chapter-pill">设备维护与 PAT</a>
+          <a href="#checklist" class="chapter-pill">现场自查</a>
+          <a href="#quiz" class="chapter-pill">情景自测</a>
+          <a href="#resources" class="chapter-pill">官方资源</a>
+        </div>
+      </div>
+    </nav>
+
+    <section class="guide-section" id="scenarios">
+      <div class="container">
+        <div class="guide-section__head">
+          <div class="section-kicker">01 · Hazard pathways</div>
+          <h2 class="section-title">选择作业情景，识别危险路径</h2>
+          <p class="section-lead">选择与现场最接近的情景，查看 HSE 对应的危险路径和控制提示。内容用于学习与沟通，不构成现场风险评估或电气作业授权。</p>
+        </div>
+
+        <div class="interactive-layout">
+          <div class="panel">
+            <h3>作业情景</h3>
+            <div class="scenario-options" role="group" aria-label="选择作业情景">
+              <button type="button" class="scenario-option is-selected" data-scenario="installation" aria-pressed="true">在设备或装置上作业</button>
+              <button type="button" class="scenario-option" data-scenario="overhead" aria-pressed="false">架空电力线附近</button>
+              <button type="button" class="scenario-option" data-scenario="excavation" aria-pressed="false">挖掘或切割表面</button>
+              <button type="button" class="scenario-option" data-scenario="portable" aria-pressed="false">使用移动式电动设备</button>
+              <button type="button" class="scenario-option" data-scenario="explosive" aria-pressed="false">可能存在爆炸性环境</button>
+            </div>
+          </div>
+          <div>
+            <div class="scenario-output" id="scenario-output" aria-live="polite"></div>
+            <figure class="risk-path">
+              <svg viewBox="0 0 760 180" role="img" aria-labelledby="risk-path-title risk-path-desc">
+                <title id="risk-path-title">电气危险路径示意图</title>
+                <desc id="risk-path-desc">由危险源，经暴露或故障路径，导致伤害或损害的定性示意。</desc>
+                <rect class="risk-path__node risk-path__node--source" x="10" y="35" width="200" height="110" rx="8"></rect>
+                <path class="risk-path__arrow" d="M215 90h55m-12-10 12 10-12 10"></path>
+                <rect class="risk-path__node risk-path__node--exposure" x="280" y="35" width="200" height="110" rx="8"></rect>
+                <path class="risk-path__arrow" d="M485 90h55m-12-10 12 10-12 10"></path>
+                <rect class="risk-path__node risk-path__node--harm" x="550" y="35" width="200" height="110" rx="8"></rect>
+                <text class="risk-path__label" data-stage="0" x="110" y="90">电气设备</text>
+                <text class="risk-path__label" data-stage="1" x="380" y="90">隔离与验证</text>
+                <text class="risk-path__label" data-stage="2" x="650" y="90">伤害</text>
+              </svg>
+              <figcaption>危险源 → 暴露 / 故障路径 → 可能后果。仅供定性示意，非法定标准值。</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--alt" id="controls">
+      <div class="container">
+        <div class="guide-section__head">
+          <div class="section-kicker">02 · Control hierarchy</div>
+          <h2 class="section-title">关键控制路径：先消除危险，再管理剩余风险</h2>
+          <p class="section-lead">以下路径综合 HSE 对电气作业、架空线和地下服务设施的说明；不同作业的安全净距、设备选择与隔离方法需结合当地要求和具体安装情况确定。</p>
+        </div>
+
+        <div class="response-grid">
+          <article class="panel response-card response-card--red">
+            <div class="eyebrow-mono">01 · PLAN</div>
+            <h3>识别并规划</h3>
+            <p>评估设备、工作方式和环境；查看工作区上下与周围的电线、地下服务设施及危险标识。图纸只提供位置指示，需由受训人员使用合适定位设备确认。</p>
+          </article>
+          <article class="panel response-card response-card--amber">
+            <div class="eyebrow-mono">02 · ISOLATE</div>
+            <h3>隔离并防止再送电</h3>
+            <p>由胜任人员识别并隔离所有相关能量源，验证电源已断开，并采取有效措施防止他人重新送电；有疑问时停止作业。</p>
+          </article>
+          <article class="panel response-card">
+            <div class="eyebrow-mono">03 · CONTROL</div>
+            <h3>控制接近与作业</h3>
+            <p>优先避免在架空线下或附近作业；联系 DNO 获取净距要求。无法消除危险时，使用适当隔离、通道、警示、设备限制和监督。</p>
+          </article>
+        </div>
+
+        <div class="timeline-grid" style="margin-top:20px">
+          <article class="timeline-card">
+            <div class="timeline-card__period">触电 / 烧伤</div>
+            <h3>接触带电部件</h3>
+            <p>电击、电弧或热表面可能导致伤害；触电还可能引发跌落或撞上机械设备等二次伤害。</p>
+          </article>
+          <article class="timeline-card">
+            <div class="timeline-card__period">架空线路</div>
+            <h3>直接触碰并非必要条件</h3>
+            <p>靠近带电架空线可能发生闪络。线路按仍带电处理，直到所有者确认状态；净距由 DNO 提供。</p>
+          </article>
+          <article class="timeline-card">
+            <div class="timeline-card__period">可燃环境</div>
+            <h3>火花与热表面</h3>
+            <p>电气设备或静电可能点燃可燃气体、蒸气、雾滴或粉尘；英国工作场所依 DSEAR 2002 进行风险评估并控制风险。RCD 不用于防止此类点燃。<a class="source-link" href="https://www.hse.gov.uk/electricity/atex/general.htm" target="_blank" rel="noopener noreferrer">HSE 依据 ↗</a></p>
+          </article>
+        </div>
+        <p class="scope-note">
+          HSE 页面举例说明：约高于 50 V AC 接触可能造成伤害；该提示不是安全工作电压界线。电压、环境、接触部位和时间等因素都会影响后果。参见
+          <a class="source-link" href="https://www.hse.gov.uk/electricity/injuries.htm" target="_blank" rel="noopener noreferrer">Electrical injuries</a>。
+        </p>
+      </div>
+    </section>
+
+    <section class="guide-section" id="maintenance">
+      <div class="container">
+        <div class="guide-section__head">
+          <div class="section-kicker">03 · Equipment maintenance</div>
+          <h2 class="section-title">设备维护与 PAT：按风险确定，而非套用统一周期</h2>
+          <p class="section-lead">用户检查、正式目视检查和测试的组合及频率，取决于设备类型、使用环境、受损可能性和既往检查结果；HSE 不要求所有便携设备每年 PAT。</p>
+        </div>
+
+        <div class="maintenance-tool">
+          <div class="panel select-stack">
+            <label for="maintenance-context">设备使用环境
+              <select id="maintenance-context">
+                <option value="low">洁净、干燥，设备较少移动</option>
+                <option value="harsh">频繁移动 / 使用，或潮湿、粉尘等严苛环境</option>
+              </select>
+            </label>
+            <label for="maintenance-condition">设备外观状态
+              <select id="maintenance-condition">
+                <option value="normal">未发现明显损坏</option>
+                <option value="faulty">插头 / 电缆 / 外壳损坏、胶带修补或过热痕迹</option>
+              </select>
+            </label>
+          </div>
+          <div class="maintenance-result" id="maintenance-result" aria-live="polite"></div>
+        </div>
+
+        <p class="scope-note">
+          本工具不输出 PAT 周期，也不替代胜任人员的检查方案。发现缺陷应先停用设备；RCD 只是附加措施，不能让故障设备变得安全。依据：
+          <a class="source-link" href="https://www.hse.gov.uk/electricity/faq-portable-appliance-testing.htm" target="_blank" rel="noopener noreferrer">PAT FAQs</a>、
+          <a class="source-link" href="https://www.hse.gov.uk/electricity/electricequip.htm" target="_blank" rel="noopener noreferrer">Work using electrically powered equipment</a>。
+        </p>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--alt" id="checklist">
+      <div class="container">
+        <div class="guide-section__head">
+          <div class="section-kicker">04 · Field check</div>
+          <h2 class="section-title">作业前现场自查</h2>
+          <p class="section-lead">自查项目根据本专题已读取的 HSE 指引整理。勾选仅保存在当前浏览器，不构成许可、隔离证明或风险评估记录。</p>
+        </div>
+        <div class="checklist-shell">
+          <div class="checklist-toolbar">
+            <div class="checklist-meter">
+              <strong id="checklist-progress-text">已完成 0 / 8 项（0%）</strong>
+              <div class="meter-bar" id="checklist-progress-bar" role="progressbar" aria-label="自查完成度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="meter-bar__fill" id="checklist-progress-fill"></div>
+              </div>
+            </div>
+            <div class="portal-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="checklist-reset">重置勾选</button>
+              <button type="button" class="btn btn-primary btn-sm" id="checklist-print">打印清单</button>
+            </div>
+          </div>
+          <div class="checklist-groups" id="checklist-items"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section" id="quiz">
+      <div class="container">
+        <div class="guide-section__head">
+          <div class="section-kicker">05 · Knowledge check</div>
+          <h2 class="section-title">情景掌握度自测</h2>
+          <p class="section-lead">每题选择一个答案，查看相应 HSE 指引依据。题目帮助复习，不代表能力认证。</p>
+        </div>
+        <div class="quiz-shell" id="quiz-container"></div>
+        <div class="quiz-summary">
+          <span id="quiz-score">已作答 0 / 5 题 · 正确 0 题</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="quiz-reset">重新作答</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--alt" id="resources">
+      <div class="container">
+        <div class="guide-section__head">
+          <div class="section-kicker">06 · Official references</div>
+          <h2 class="section-title">HSE 官方资源索引</h2>
+          <p class="section-lead">以英国 HSE 电气安全专题及其核心子页面为依据。资源状态明确区分本次实际读取的网页正文与仅收录链接的出版物；未读取正文不用于推导具体要求。</p>
+        </div>
+        <div class="resource-filters" id="resource-filters" role="group" aria-label="筛选官方资源">
+          <button type="button" class="filter-button is-selected" data-category="all" aria-pressed="true">全部</button>
+          <button type="button" class="filter-button" data-category="guide" aria-pressed="false">已读取指导页</button>
+          <button type="button" class="filter-button" data-category="publication" aria-pressed="false">未读出版物 / PDF</button>
+          <button type="button" class="filter-button" data-category="law" aria-pressed="false">法规与标准索引</button>
+          <button type="button" class="filter-button" data-category="unread" aria-pressed="false">仅收录链接 / 未读正文</button>
+        </div>
+        <div class="resource-grid" id="resource-grid"></div>
+        <p class="scope-note">
+          适用辖区：英国 HSE 指引与其页面所述英国法规背景。其他国家 / 地区的法律、技术标准和作业制度可能不同。引用的法律条文与 HSE 资源原文应以当地现行官方文本为准。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><strong>EHS Guidebook</strong> · 专题 03：电气安全（Electrical Safety）</div>
+        <div class="footer-links">
+          <a href="../../index.html">← 返回专题库首页</a>
+          <a href="https://www.hse.gov.uk/electricity/index.htm" target="_blank" rel="noopener noreferrer">HSE Electrical safety ↗</a>
+          <a href="https://www.hse.gov.uk/electricity/precautions.htm" target="_blank" rel="noopener noreferrer">Simple precautions ↗</a>
+        </div>
+      </div>
+      <div class="footer-note">
+        本专题依据英国 HSE 已读取网页整理；资源索引注明本次仅收录链接 / 未读取正文的出版物。本站点仅供安全学习与内部交流参考，实际作业必须遵循当地现行法律法规及企业书面风险评估。
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/electrical-safety-app.js"></script>
+</body>
+</html>
