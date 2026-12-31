@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EHS Guidebook — 职业健康与安全交互式专题库</title>
+  <meta name="description" content="基于英国 HSE 等权威法规打造的交互式、可视化 EHS 职业健康与安全专题指南库。首个专题涵盖焊接与切割安全（Welding）全流程控制要求。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23162026'/%3E%3Crect x='0' y='27' width='32' height='5' fill='%23C45D14'/%3E%3Ctext x='16' y='20' font-family='monospace' font-size='11' font-weight='700' text-anchor='middle' fill='%23FFFFFF'%3EEHS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/global.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳转到主要内容</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="./index.html" class="brand" id="nav-brand">
+        <span class="brand-mark" aria-hidden="true">EHS</span>
+        <span class="brand-text">
+          <span class="brand-title">EHS Guidebook</span>
+          <span class="brand-sub">交互式安全专题库</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="primary-nav">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="2" y1="4.5" x2="16" y2="4.5"></line>
+          <line x1="2" y1="9" x2="16" y2="9"></line>
+          <line x1="2" y1="13.5" x2="16" y2="13.5"></line>
+        </svg>
+      </button>
+
+      <nav class="nav-links" id="primary-nav" aria-label="主导航">
+        <a href="./index.html" class="nav-link is-active">专题库</a>
+        <a href="./topics/welding/index.html" class="nav-link">01 焊接安全</a>
+        <a href="#methodology" class="nav-link">呈现方式</a>
+        <a href="https://www.hse.gov.uk/welding/index.htm" class="nav-link" target="_blank" rel="noopener noreferrer">HSE 源站 ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="portal-hero">
+      <div class="container">
+        <div class="portal-hero-grid">
+          <div>
+            <div class="section-kicker">Environment · Health · Safety</div>
+            <h1 class="portal-title">把枯燥的法规条文，变成看得懂、能演练的安全指南。</h1>
+            <p class="portal-subtitle">
+              EHS Guidebook 致力于将英国 HSE 等权威机构的技术规范，转化为结合决策向导、可视化原理图、现场自查清单与情景自测的交互式专题，帮助管理者与一线人员真正掌握合规要求。
+            </p>
+            <div class="portal-actions">
+              <a href="./topics/welding/index.html" class="btn btn-primary" id="hero-open-welding">
+                进入首个专题：焊接安全
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="3" y1="8" x2="13" y2="8"></line>
+                  <polyline points="9 4 13 8 9 12"></polyline>
+                </svg>
+              </a>
+              <a href="#topics" class="btn btn-secondary">浏览专题目录</a>
+            </div>
+          </div>
+
+          <aside class="portal-meta-panel" aria-label="站点概览">
+            <div class="portal-meta-row">
+              <span class="portal-meta-label">已发布专题</span>
+              <span class="portal-meta-value mono">01 / Welding</span>
+            </div>
+            <div class="portal-meta-row">
+              <span class="portal-meta-label">核心依据</span>
+              <span class="portal-meta-value">UK HSE 官方指南与 COSHH 系列</span>
+            </div>
+            <div class="portal-meta-row">
+              <span class="portal-meta-label">交互形态</span>
+              <span class="portal-meta-value">决策向导 · 气流模拟 · 清单 · 测验</span>
+            </div>
+            <div class="portal-meta-row">
+              <span class="portal-meta-label">部署方式</span>
+              <span class="portal-meta-value mono">GitHub Pages (Static)</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="topics-section" id="topics">
+      <div class="container">
+        <div class="topics-header">
+          <div>
+            <div class="section-kicker">Topics Library</div>
+            <h2 class="section-title">专题目录</h2>
+            <p class="section-lead">每个专题独立成册，统一以「风险认知 → 工程控制 → 专项深潜 → 维护与自查 → 知识验证 → 官方资源」为主线展开。</p>
+          </div>
+        </div>
+
+        <article class="featured-topic" id="topic-welding-card">
+          <div class="featured-topic__body">
+            <div>
+              <span class="topic-status topic-status--live">Topic 01 · 已发布</span>
+              <h3 class="featured-topic__title">焊接与切割安全（Welding）交互式指南</h3>
+              <p class="featured-topic__desc">
+                基于 <strong>HSE Welding</strong> 专题及引用的 COSHH Essentials (WL 系列)、EIS45 窒息危害指南、酸洗膏氢氟酸控制、氧-丙烷预热安全与 IARC 致癌物研究报告整合编制。
+              </p>
+              <ul class="feature-points">
+                <li>控制层级与 RPE/LEV 决策向导</li>
+                <li>人体健康风险交互图谱（9 大危害）</li>
+                <li>移动式抽风罩捕获区可视化模拟</li>
+                <li>有限空间 / 酸洗膏 / 预热 / 电气深潜</li>
+                <li>可保存进度的合规检查清单与时间轴</li>
+                <li>5 题情景掌握度自测与资源索引</li>
+              </ul>
+            </div>
+
+            <div class="portal-actions">
+              <a href="./topics/welding/index.html" class="btn btn-primary" id="card-open-welding">打开交互式专题</a>
+              <a href="https://www.hse.gov.uk/welding/index.htm" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">查看 HSE 原文 ↗</a>
+            </div>
+          </div>
+
+          <div class="featured-topic__visual" aria-hidden="true">
+            <svg class="featured-topic__svg" viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Subtle Technical Schematic of LEV Capture over Welding Arc -->
+              <rect x="28" y="196" width="364" height="14" rx="2" fill="#324450"/>
+              <rect x="130" y="180" width="160" height="16" rx="2" fill="#516673"/>
+              <!-- Extracted Hood -->
+              <path d="M235 46 L278 46 L278 88 L322 128 L208 128 L235 88 Z" fill="#263844" stroke="#9AC9C4" stroke-width="2"/>
+              <line x1="256" y1="20" x2="256" y2="46" stroke="#9AC9C4" stroke-width="2"/>
+              <!-- Capture Flow Lines -->
+              <path d="M206 164 C216 146, 224 138, 232 128" stroke="#4DC4B8" stroke-width="2" stroke-dasharray="5 5"/>
+              <path d="M214 170 C234 150, 248 142, 260 128" stroke="#4DC4B8" stroke-width="2.2"/>
+              <path d="M222 174 C252 158, 274 146, 290 128" stroke="#4DC4B8" stroke-width="2" stroke-dasharray="5 5"/>
+              <!-- Arrow in Hood -->
+              <path d="M256 106 L256 68 M248 76 L256 68 L264 76" stroke="#4DC4B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Welding Torch -->
+              <path d="M126 112 L188 164" stroke="#C3BEB1" stroke-width="8" stroke-linecap="round"/>
+              <path d="M188 164 L204 176" stroke="#E8BA97" stroke-width="3" stroke-linecap="round"/>
+              <!-- Arc Glow (subtle geometric rings) -->
+              <circle cx="206" cy="178" r="24" fill="#C45D14" fill-opacity="0.18"/>
+              <circle cx="206" cy="178" r="12" fill="#E87A2B" fill-opacity="0.38"/>
+              <circle cx="206" cy="178" r="5" fill="#FFF3E0"/>
+              <!-- Technical Callouts -->
+              <text x="28" y="38" fill="#B6C1C8" font-family="JetBrains Mono, monospace" font-size="11">SCHEMATIC · LEV CAPTURE ZONE</text>
+              <text x="292" y="70" fill="#9AC9C4" font-family="JetBrains Mono, monospace" font-size="11">LEV 14m TEST</text>
+              <text x="32" y="160" fill="#F9EBE0" font-family="JetBrains Mono, monospace" font-size="11">IARC GROUP 1</text>
+              <text x="32" y="175" fill="#B6C1C8" font-family="JetBrains Mono, monospace" font-size="10">ALL WELDING FUME</text>
+              <text x="28" y="232" fill="#B6C1C8" font-family="JetBrains Mono, monospace" font-size="11">RPE: FFP3 (&le;1h) / APF20 (&gt;1h)</text>
+            </svg>
+            <div class="featured-topic__caption">
+              <span>SOURCE: HSE.GOV.UK/WELDING</span>
+              <span>UPDATED: 2026</span>
+            </div>
+          </div>
+        </article>
+
+        <div class="planned-grid" aria-label="规划中的后续专题">
+          <div class="planned-card">
+            <span class="planned-card__num">TOPIC 02 · 规划中</span>
+            <h3 class="planned-card__title">有限空间作业安全</h3>
+            <p class="planned-card__desc">识别缺氧、有毒气体与可燃环境，构建许可作业（PTW）、气体检测与应急救援交互流程。</p>
+            <span class="topic-status topic-status--planned">Coming Soon</span>
+          </div>
+
+          <div class="planned-card">
+            <span class="planned-card__num">TOPIC 03 · 规划中</span>
+            <h3 class="planned-card__title">危险化学品管理（COSHH）</h3>
+            <p class="planned-card__desc">将 SDS、职业接触限值（WEL）、替代原则与健康监护要求转化为可检索的控制矩阵。</p>
+            <span class="topic-status topic-status--planned">Coming Soon</span>
+          </div>
+
+          <div class="planned-card">
+            <span class="planned-card__num">TOPIC 04 · 规划中</span>
+            <h3 class="planned-card__title">高处作业与防坠落</h3>
+            <p class="planned-card__desc">覆盖脚手架、移动式升降平台与坠落保护系统的选型对比及现场检查互动卡片。</p>
+            <span class="topic-status topic-status--planned">Coming Soon</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="method-section" id="methodology">
+      <div class="container">
+        <div class="section-kicker">How It Works</div>
+        <h2 class="section-title">为什么用交互式专题替代长篇文档？</h2>
+        <p class="section-lead">EHS 合规的关键在于“正确判断当下工况该用哪一层控制措施”。我们将内容拆解为四个可操作的认知层次。</p>
+
+        <div class="method-grid">
+          <div class="method-item">
+            <div class="method-item__step">01 / VISUALIZE</div>
+            <h3>结构化视觉表达</h3>
+            <p>通过人体风险图谱、气流捕获剖面图与氧气标尺，将不可见的烟尘、辐射、窒息和电流风险直观呈现在眼前。</p>
+          </div>
+          <div class="method-item">
+            <div class="method-item__step">02 / DECIDE</div>
+            <h3>工况驱动的决策向导</h3>
+            <p>无需在数十页 PDF 中翻找条款，选择作业频率、场所、工艺与材质，立即获得匹配的 LEV、RPE 与健康监护建议。</p>
+          </div>
+          <div class="method-item">
+            <div class="method-item__step">03 / INSPECT</div>
+            <h3>可落地的合规清单</h3>
+            <p>将法规义务转化为每日检查、14 个月全面检验、5 年检测记录与 40 年健康档案时间轴及可勾选清单。</p>
+          </div>
+          <div class="method-item">
+            <div class="method-item__step">04 / VERIFY</div>
+            <h3>即时反馈的知识验证</h3>
+            <p>通过典型情景问答检测关键要求掌握度，并可直接溯源至英国 HSE 原始指南、WL 指导页及研究报告。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong>EHS Guidebook</strong> — 职业健康与安全交互式专题库
+        </div>
+        <div class="footer-links">
+          <a href="./topics/welding/index.html">01 焊接安全专题</a>
+          <a href="https://www.hse.gov.uk/welding/index.htm" target="_blank" rel="noopener noreferrer">UK HSE Welding ↗</a>
+          <a href="https://www.hse.gov.uk/welding/resources.htm" target="_blank" rel="noopener noreferrer">HSE Resources ↗</a>
+        </div>
+      </div>
+      <div class="footer-note">
+        内容参考英国健康与安全执行局（Health and Safety Executive, HSE）公开指南，基于 Open Government Licence v3.0 整理。本站点仅供安全学习与内部交流参考，实际作业必须遵循当地现行法律法规及企业书面风险评估（COSHH / Risk Assessment）。
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>专题 01：焊接与切割安全交互式指南 — EHS Guidebook</title>
+  <meta name="description" content="基于英国 HSE Welding 专题及 COSHH Essentials (WL系列) 构建的可视化、交互式焊接安全指南：控制层级决策器、人体健康风险图谱、LEV 捕获区模拟、专项危害深潜、自查清单与测验。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23162026'/%3E%3Crect x='0' y='27' width='32' height='5' fill='%23C45D14'/%3E%3Ctext x='16' y='20' font-family='monospace' font-size='11' font-weight='700' text-anchor='middle' fill='%23FFFFFF'%3EEHS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/global.css">
+  <link rel="stylesheet" href="../../assets/css/welding.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳转到主要内容</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="../../index.html" class="brand" id="nav-brand">
+        <span class="brand-mark" aria-hidden="true">EHS</span>
+        <span class="brand-text">
+          <span class="brand-title">EHS Guidebook</span>
+          <span class="brand-sub">Topic 01 · Welding</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="primary-nav">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="2" y1="4.5" x2="16" y2="4.5"></line>
+          <line x1="2" y1="9" x2="16" y2="9"></line>
+          <line x1="2" y1="13.5" x2="16" y2="13.5"></line>
+        </svg>
+      </button>
+
+      <nav class="nav-links" id="primary-nav" aria-label="主导航">
+        <a href="../../index.html" class="nav-link">← 返回专题库</a>
+        <a href="#wizard" class="nav-link is-active">控制决策器</a>
+        <a href="#health-map" class="nav-link">健康图谱</a>
+        <a href="#checklist" class="nav-link">自查清单</a>
+        <a href="#resources" class="nav-link">官方资源</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="topic-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="../../index.html">EHS Guidebook</a>
+          <span>/</span>
+          <span>Topic 01</span>
+          <span>/</span>
+          <span>Welding (焊接与切割安全)</span>
+        </nav>
+
+        <div class="topic-hero__layout">
+          <div>
+            <h1>焊接与切割安全交互式指南</h1>
+            <p class="topic-hero__lead">
+              基于英国健康与安全执行局（<strong>UK HSE</strong>）《Welding》专题及引用的 <strong>COSHH Essentials (WL 系列)</strong>、<strong>EIS45</strong>、<strong>INDG307</strong> 等技术文件整理。通过交互工具掌握“识别风险 → 源头控制 → 专项防护 → 维持验证”的完整闭环。
+            </p>
+          </div>
+
+          <aside class="topic-alert-box" aria-label="HSE 关键安全警示">
+            <div class="topic-alert-box__label">HSE Safety Alert · 2019</div>
+            <p>
+              <strong>所有焊接烟尘均被 IARC 列为 1 类致癌物（Group 1）</strong>，包括普通碳钢（Mild Steel）焊接烟尘，可致肺癌并可能致肾癌。无论作业量多小，只要存在焊接，法律均要求落实有效控制措施。
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Critical Facts Strip -->
+    <section class="facts-strip" aria-label="核心法规数字速览">
+      <div class="container">
+        <div class="facts-grid">
+          <div class="fact-cell">
+            <div class="fact-cell__val fact-cell__val--danger">Group 1</div>
+            <div class="fact-cell__label">IARC 对所有焊接烟尘的致癌分类（肺癌/肾癌风险）；哮喘与肺炎同样高发</div>
+          </div>
+          <div class="fact-cell">
+            <div class="fact-cell__val fact-cell__val--teal">14 个月</div>
+            <div class="fact-cell__label">LEV 局部排风系统必须由胜任通风工程师进行全面检验与测试的最长周期（记录保存 ≥5 年）</div>
+          </div>
+          <div class="fact-cell">
+            <div class="fact-cell__val fact-cell__val--amber">APF ≥ 20</div>
+            <div class="fact-cell__label">作业时间超过 1 小时且需 RPE 时，应选用最低指定防护因数 20 的动力/供气呼吸器</div>
+          </div>
+          <div class="fact-cell">
+            <div class="fact-cell__val">40 年</div>
+            <div class="fact-cell__label">针对致癌物暴露建立的员工个人健康档案（Health Record）建议保存期限</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Chapter Navigation -->
+    <nav class="chapter-nav" aria-label="本专题章节导航">
+      <div class="container">
+        <div class="chapter-nav__inner" id="chapter-nav">
+          <a href="#wizard" class="chapter-pill is-active">1. 控制决策器</a>
+          <a href="#health-map" class="chapter-pill">2. 健康风险图谱</a>
+          <a href="#lev-sim" class="chapter-pill">3. LEV 捕获模拟</a>
+          <a href="#specialized" class="chapter-pill">4. 专项高危作业</a>
+          <a href="#checklist" class="chapter-pill">5. 维护与自查清单</a>
+          <a href="#quiz" class="chapter-pill">6. 掌握度自测</a>
+          <a href="#resources" class="chapter-pill">7. 官方资源库</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- SECTION 1: Interactive Control Selector -->
+    <section class="guide-section" id="wizard">
+      <div class="container">
+        <div class="guide-section__head">
+          <div class="section-kicker">01 · Interactive Decision Tool</div>
+          <h2 class="section-title">控制层级与合规方案决策器</h2>
+          <p class="section-lead">选择您的实际焊接工况，系统将依据 HSE《Controlling the risks from welding》与《Welding fume: protect your workers》即时生成匹配的 LEV、RPE、健康监护及推荐参考文件。</p>
+        </div>
+
+        <div class="wizard-layout">
+          <div class="wizard-controls" aria-label="工况参数选择">
+            <div class="control-group">
+              <div class="control-group__label">
+                <span>1. 作业频率（Exposure Pattern）</span>
+                <span class="control-group__hint">偶发：&lt;1次/周 且 &lt;1小时</span>
+              </div>
+              <div class="option-row" data-group="freq">
+                <button type="button" class="opt-btn is-selected" data-val="regular">常规焊接 Regular</button>
+                <button type="button" class="opt-btn" data-val="sporadic">偶发焊接 Sporadic</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-group__label">
+                <span>2. 作业环境（Location）</span>
+              </div>
+              <div class="option-row" data-group="env">
+                <button type="button" class="opt-btn is-selected" data-val="indoor">室内车间 Indoor</button>
+                <button type="button" class="opt-btn" data-val="outdoor">室外作业 Outdoor</button>
+                <button type="button" class="opt-btn" data-val="confined">有限/受限空间 Confined</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-group__label">
+                <span>3. 工艺类型（Process）</span>
+              </div>
+              <div class="option-row" data-group="process">
+                <button type="button" class="opt-btn is-selected" data-val="mig">MIG / MAG</button>
+                <button type="button" class="opt-btn" data-val="tig">TIG (钨极惰性气体)</button>
+                <button type="button" class="opt-btn" data-val="mma">MMA (手工电弧/焊条)</button>
+                <button type="button" class="opt-btn" data-val="spot">电阻点焊 Spot</button>
+                <button type="button" class="opt-btn" data-val="pickling">酸洗膏清理 Pickling</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-group__label">
+                <span>4. 母材与单次时长（Material &amp; Duration）</span>
+              </div>
+              <div class="option-row" data-group="material" style="margin-bottom: 10px;">
+                <button type="button" class="opt-btn is-selected" data-val="mild">碳钢 Mild Steel</button>
+                <button type="button" class="opt-btn" data-val="stainless">不锈钢 Stainless</button>
+                <button type="button" class="opt-btn" data-val="galvanised">镀锌钢 Galvanised</button>
+              </div>
+              <div class="option-row" data-group="duration">
+                <button type="button" class="opt-btn" data-val="short">单次 ≤ 1 小时</button>
+                <button type="button" class="opt-btn is-selected" data-val="long">单次 &gt; 1 小时</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="wizard-output" id="wizard-output" aria-live="polite">
+            <!-- Dynamically populated by welding-app.js -->
+          </div>
+        </div>
+
+        <div class="hierarchy-bar" aria-label="HSE 控制优先顺序">
+          <div class="h-step">
+            <div class="h-step__num">PRIORITY 1</div>
+            <h3 class="h-step__title">消除或替代</h3>
+            <p class="h-step__desc">优先考虑冷连接（螺栓、铆接、胶粘），或自动化/机械化减少人工暴露。</p>
+          </div>
+          <div class="h-step">
+            <div class="h-step__num">PRIORITY 2</div>
+            <h3 class="h-step__title">减少烟尘产生</h3>
+            <p class="h-step__desc">用 MIG 替代高烟尘的 MMA，选用低烟耗材，焊前清理金属表面油污与涂层。</p>
+          </div>
+          <div class="h-step">
+            <div class="h-step__num">PRIORITY 3</div>
+            <h3 class="h-step__title">局部排风（LEV）</h3>
+            <p class="h-step__desc">室内焊接须在源头捕捉烟尘（焊枪抽烟、抽风台/房、移动罩），配合良好全面通风。</p>
+          </div>
+          <div class="h-step">
+            <div class="h-step__num">PRIORITY 4</div>
+            <h3 class="h-step__title">呼吸防护（RPE）与 PPE</h3>
+            <p class="h-step__desc">当 LEV 无法充分控制或室外作业时使用；严禁仅靠 PPE 替代可行的工程控制。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Interactive Body Hazard Map -->
+    <section class="guide-section guide-section--alt" id="health-map">
+      <div class="container">
+        <div class="guide-section__head">
+          <div class="section-kicker">02 · Interactive Health Hazard Map</div>
+          <h2 class="section-title">焊接健康风险交互图谱</h2>
+          <p class="section-lead">点击左侧示意图上的部位热点或右侧标签，查看 HSE 列出的急性与慢性健康影响、高发工艺及核心防护标准。据 HSE 估算，每年因吸入金属烟尘住院的焊工达 40–50 人。</p>
+        </div>
+
+        <div class="body-map-layout">
+          <div class="body-map-stage">
+            <svg class="body-svg" viewBox="0 0 280 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="焊接作业人体健康风险部位示意图">
+              <!-- Clean technical silhouette -->
+              <!-- Head -->
+              <circle cx="140" cy="64" r="34" fill="#E3DFD6" stroke="#8C99A2" stroke-width="2"/>
+              <!-- Neck -->
+              <rect x="126" y="96" width="28" height="24" rx="4" fill="#E3DFD6" stroke="#8C99A2" stroke-width="1.5"/>
+              <!-- Torso -->
+              <path d="M84 128 C84 118, 96 114, 114 114 L166 114 C184 114, 196 118, 196 128 L190 250 C190 258, 184 264, 174 264 L106 264 C96 264, 90 258, 90 250 Z" fill="#E3DFD6" stroke="#8C99A2" stroke-width="2"/>
+              <!-- Arms -->
+              <path d="M86 130 L52 222 C49 230, 54 238, 62 240 C70 242, 77 237, 80 229 L102 162" fill="#E3DFD6" stroke="#8C99A2" stroke-width="2"/>
+              <path d="M194 130 L228 222 C231 230, 226 238, 218 240 C210 242, 203 237, 200 229 L178 162" fill="#E3DFD6" stroke="#8C99A2" stroke-width="2"/>
+              <!-- Legs -->
+              <path d="M100 264 L96 382 C96 390, 102 396, 110 396 L122 396 C130 396, 134 390, 134 382 L138 296 L142 296 L146 382 C146 390, 150 396, 158 396 L170 396 C178 396, 184 390, 184 382 L180 264" fill="#E3DFD6" stroke="#8C99A2" stroke-width="2"/>
+              <!-- Internal Lungs graphic -->
+              <path d="M134 150 C116 146, 104 166, 106 196 C108 214, 124 218, 134 206 Z" fill="#CBD5DC" stroke="#7E909C" stroke-width="1.2"/>
+              <path d="M146 150 C164 146, 176 166, 174 196 C172 214, 156 218, 146 206 Z" fill="#CBD5DC" stroke="#7E909C" stroke-width="1.2"/>
+              <!-- Airway -->
+              <line x1="140" y1="86" x2="140" y2="152" stroke="#7E909C" stroke-width="4" stroke-linecap="round"/>
+
+              <!-- Clickable Hotspots -->
+              <g class="hotspot" data-part="eyes" tabindex="0" role="button" aria-label="眼部风险">
+                <circle class="hs-ring" cx="140" cy="56" r="15"/>
+                <circle class="hs-dot" cx="140" cy="56" r="5"/>
+                <text x="164" y="60" fill="#162026" font-family="Noto Sans SC, sans-serif" font-size="11" font-weight="700">眼部</text>
+              </g>
+
+              <g class="hotspot" data-part="airway" tabindex="0" role="button" aria-label="喉部与大气道风险">
+                <circle class="hs-ring" cx="140" cy="108" r="13"/>
+                <circle class="hs-dot" cx="140" cy="108" r="4.5"/>
+                <text x="162" y="112" fill="#162026" font-family="Noto Sans SC, sans-serif" font-size="11" font-weight="700">气道</text>
+              </g>
+
+              <g class="hotspot is-active" data-part="lungs" tabindex="0" role="button" aria-label="肺部风险">
+                <circle class="hs-ring" cx="140" cy="178" r="22"/>
+                <circle class="hs-dot" cx="140" cy="178" r="6"/>
+                <text x="170" y="182" fill="#162026" font-family="Noto Sans SC, sans-serif" font-size="11" font-weight="700">肺部</text>
+              </g>
+
+              <g class="hotspot" data-part="skin" tabindex="0" role="button" aria-label="皮肤风险">
+                <circle class="hs-ring" cx="68" cy="212" r="15"/>
+                <circle class="hs-dot" cx="68" cy="212" r="5"/>
+                <text x="18" y="216" fill="#162026" font-family="Noto Sans SC, sans-serif" font-size="11" font-weight="700">皮肤</text>
+              </g>
+
+              <g class="hotspot" data-part="systemic" tabindex="0" role="button" aria-label="全身与神经意识风险">
+                <circle class="hs-ring" cx="140" cy="242" r="14"/>
+                <circle class="hs-dot" cx="140" cy="242" r="4.5"/>
+                <text x="162" y="246" fill="#162026" font-family="Noto Sans SC, sans-serif" font-size="11" font-weight="700">全身/缺氧</text>
+              </g>
+            </svg>
+            <div class="body-map-caption">提示：点击任意圆点切换查看该部位的 HSE 危害详情</div>
+          </div>
+
+          <div class="hazard-panel">
+            <div class="hazard-tabs" id="hazard-tabs" role="tablist" aria-label="健康风险部位选择">
+              <button type="button" class="opt-btn is-selected" data-part="lungs" role="tab" aria-selected="true">肺部 (Lungs)</button>
+              <button type="button" class="opt-btn" data-part="eyes" role="tab" aria-selected="false">眼部 (Eyes)</button>
+              <button type="button" class="opt-btn" data-part="airway" role="tab" aria-selected="false">喉部/气道</button>
+              <button type="button" class="opt-btn" data-part="skin" role="tab" aria-selected="false">皮肤 (Skin)</button>
+              <button type="button" class="opt-btn" data-part="systemic" role="tab" aria-selected="false">窒息/触电</button>
+            </div>
+
+            <div class="hazard-detail-card" id="hazard-detail-card" aria-live="polite">
+              <!-- Populated by welding-app.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: LEV Capture Zone Simulator -->
+    <section class="guide-section" id="lev-sim">
+      <div class="container">
+        <div class="guide-section__head">
+          <div class="section-kicker">03 · Interactive Airflow Schematic</div>
+          <h2 class="section-title">LEV 捕获区与呼吸带可视化模拟</h2>
+          <p class="section-lead">移动式 LEV（Swing-arm hood）严重依赖焊工的正确摆放。拖动滑块模拟抽风罩与焊接电弧的距离及位置，观察烟尘是否进入焊工呼吸带（Breathing Zone）。</p>
+        </div>
+
+        <div class="sim-layout">
+          <div class="sim-stage">
+            <svg class="sim-svg" id="lev-sim-svg" viewBox="0 0 640 310" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="移动式 LEV 抽风罩捕获烟尘模拟器">
+              <!-- Workshop backdrop -->
+              <rect x="0" y="0" width="640" height="310" rx="6" fill="#162026"/>
+              <!-- Floor & workbench -->
+              <rect x="20" y="252" width="600" height="12" rx="2" fill="#2F404B"/>
+              <rect x="230" y="232" width="190" height="20" rx="2" fill="#516673"/>
+              <!-- Welder silhouette (left side) -->
+              <g id="sim-welder">
+                <!-- Head/Visor -->
+                <circle cx="152" cy="112" r="24" fill="#324450" stroke="#7E909C" stroke-width="1.5"/>
+                <path d="M160 92 L182 104 L176 130 L158 124 Z" fill="#223039" stroke="#C3BEB1" stroke-width="1.5"/>
+                <!-- Breathing zone circle -->
+                <circle cx="178" cy="126" r="28" fill="#E8BA97" fill-opacity="0.1" stroke="#E8BA97" stroke-width="1.2" stroke-dasharray="4 4"/>
+                <text x="48" y="76" fill="#E8BA97" font-family="JetBrains Mono, monospace" font-size="10">BREATHING ZONE</text>
+                <!-- Body & arm -->
+                <path d="M126 144 L168 144 L168 242 L116 242 Z" fill="#263844" stroke="#5E7382" stroke-width="1.5"/>
+                <path d="M168 164 L268 206" stroke="#8C99A2" stroke-width="14" stroke-linecap="round"/>
+                <!-- Torch -->
+                <path d="M266 205 L312 224" stroke="#C3BEB1" stroke-width="6" stroke-linecap="round"/>
+              </g>
+
+              <!-- Arc point -->
+              <circle cx="318" cy="228" r="20" fill="#C45D14" fill-opacity="0.22"/>
+              <circle cx="318" cy="228" r="9" fill="#E87A2B" fill-opacity="0.6"/>
+              <circle cx="318" cy="228" r="4" fill="#FFF7EB"/>
+
+              <!-- Fume plume paths (updated by JS) -->
+              <g id="sim-plume"></g>
+
+              <!-- Capture Zone cone (moved by JS) -->
+              <g id="sim-hood-group">
+                <polygon id="sim-zone" points="355,172 300,238 410,238" fill="#4DC4B8" fill-opacity="0.16" stroke="#4DC4B8" stroke-width="1" stroke-dasharray="4 4"/>
+                <!-- Hood Duct -->
+                <path d="M352 44 L388 44 L388 124 L424 166 L316 166 L352 124 Z" fill="#2B3F4D" stroke="#9AC9C4" stroke-width="2"/>
+                <line x1="370" y1="0" x2="370" y2="44" stroke="#9AC9C4" stroke-width="3"/>
+                <text x="342" y="148" fill="#9AC9C4" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">LEV HOOD</text>
+              </g>
+
+              <!-- Distance ruler indicator -->
+              <g id="sim-ruler">
+                <line x1="318" y1="278" x2="370" y2="278" stroke="#9AC9C4" stroke-width="1.5"/>
+                <text id="sim-ruler-text" x="318" y="295" fill="#B6C1C8" font-family="JetBrains Mono, monospace" font-size="11">HOOD DISTANCE</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="sim-controls">
+            <div class="range-group">
+              <div class="range-label">
+                <span>抽风罩距焊点水平位置</span>
+                <span class="mono" id="sim-dist-val">近距离（理想）</span>
+              </div>
+              <input type="range" id="sim-dist-slider" class="range-input" min="0" max="100" value="18" aria-label="抽风罩距离焊点滑块">
+            </div>
+
+            <div class="control-group">
+              <div class="control-group__label"><span>摆放方位 / 运行状态</span></div>
+              <div class="option-row" id="sim-mode-btns">
+                <button type="button" class="opt-btn is-selected" data-mode="good">正确侧上方</button>
+                <button type="button" class="opt-btn" data-mode="wrong-side">罩在焊工对面</button>
+                <button type="button" class="opt-btn" data-mode="outdoor">室外无遮挡</button>
+              </div>
+            </div>
+
+            <div class="sim-status-box" id="sim-status-box" aria-live="polite">
+              <div class="sim-status-box__title" id="sim-status-title">✅ 烟尘有效捕获</div>
+              <p id="sim-status-desc">焊点位于抽风罩捕获区（Capture Zone）内，气流将烟尘直接引离焊工呼吸带。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lev-types-grid" aria-label="4 种常见 LEV 系统">
+          <div class="lev-card">
+            <div class="lev-card__code">TYPE 01 · MIG</div>
+            <h4>焊枪内置抽烟（On-torch）</h4>
+            <p>现代高效焊枪集成抽气口，随焊点同步移动，对 MIG 焊接尤其有效。</p>
+          </div>
+          <div class="lev-card">
+            <div class="lev-card__code">TYPE 02 · SMALL/MED</div>
+            <h4>抽风工作台（Bench）</h4>
+            <p>适合可搬至台面的中小型工件，从工作台背部或台面均匀吸走烟尘。</p>
+          </div>
+          <div class="lev-card">
+            <div class="lev-card__code">TYPE 03 · LARGE</div>
+            <h4>抽风房（Extracted Booth）</h4>
+            <p>适合大型工件，配合旋转台将烟尘稳定引向背部排风口，隔离周边区域。</p>
+          </div>
+          <div class="lev-card">
+            <div class="lev-card__code">TYPE 04 · FLEXIBLE</div>
+            <h4>移动式抽风罩（Movable）</h4>
+            <p>依赖焊工随焊缝移动实时调整位置，需接受专门培训确认处于捕获区内。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Specialized Hazards Interactive Tabs -->
+    <section class="guide-section guide-section--alt" id="specialized">
+      <div class="container">
+        <div class="guide-section__head">
+          <div class="section-kicker">04 · Deep Dive Topics</div>
+          <h2 class="section-title">四大专项高危作业解析</h2>
+          <p class="section-lead">除了常规烟尘，HSE 首页专门单列了窒息危害、焊后酸洗膏清理、氧-丙烷预热以及电气/杂散电流四项极易发生重特大事故的专项要求。</p>
+        </div>
+
+        <div class="spec-tabs" role="tablist" aria-label="专项风险选项卡">
+          <button type="button" class="spec-tab is-active" data-tab="asphyx" role="tab" aria-selected="true">有限空间与窒息 (EIS45)</button>
+          <button type="button" class="spec-tab" data-tab="pickling" role="tab" aria-selected="false">酸洗膏氢氟酸 (WL21)</button>
+          <button type="button" class="spec-tab" data-tab="preheat" role="tab" aria-selected="false">氧-丙烷预热安全</button>
+          <button type="button" class="spec-tab" data-tab="electrical" role="tab" aria-selected="false">电气与杂散电流</button>
+        </div>
+
+        <!-- Tab 1: Asphyxiation -->
+        <div class="spec-panel is-active" id="tab-asphyx" role="tabpanel">
+          <div class="spec-grid">
+            <div class="spec-card">
+              <h3>缺氧窒息：无声无息的“数秒昏迷”</h3>
+              <p>TIG/MIG/MAG 使用的氩气、氦气、氮气等惰性保护气或背面吹扫（Purge Gas）气体大多<strong>无色无味</strong>。哪怕只是将<strong>头和肩部</strong>伸入容器或管道内，也可能在无咳嗽、无喘息警告的情况下数秒内丧失意识，完全无法自救。</p>
+
+              <div class="o2-meter" aria-label="氧气浓度风险区间">
+                <div class="o2-bar">
+                  <div class="o2-zone o2-zone--fatal">&lt; 10% 瞬间昏迷/死亡</div>
+                  <div class="o2-zone o2-zone--danger">10–19.5% 缺氧/眩晕</div>
+                  <div class="o2-zone o2-zone--normal">20.8% 正常</div>
+                  <div class="o2-zone o2-zone--fire">&gt; 23.5% 富氧爆燃</div>
+                </div>
+              </div>
+
+              <ul class="o2-note-list">
+                <li class="is-critical"><strong>绝对禁令：</strong>严禁使用氧气瓶“改善/增氧”（sweeten）舱内空气，富氧环境会引发极高火灾与爆炸风险。</li>
+                <li><strong>无须入舱检测：</strong>进入前必须用合适仪器从外部检测整个空间体积（尤其低洼处积聚的重气体）。</li>
+              </ul>
+            </div>
+
+            <div class="spec-card">
+              <h3>避免入舱的 HSE 推荐工程做法</h3>
+              <ul class="o2-note-list">
+                <li><strong>远程封堵（Purge Gas Damming）：</strong>在部件对口点焊前预置挡板，利用拉绳或疏通杆在外部远程移动和回收挡板。</li>
+                <li><strong>远程检查：</strong>使用长柄检查镜或光纤视频摄像头替代人员探头入舱检查焊缝背面。</li>
+                <li><strong>必须入舱时：</strong>落实安全作业许可（Permit-to-work）、强制机械通风及应急救援方案；如需使用窒息性气体，必须佩戴<strong>独立供气 RPE</strong>（新鲜空气管/压缩空气线/SCBA）。</li>
+                <li><strong>同时防范 CO：</strong>有限空间焊接还需关注一氧化碳（CO）生成碳氧血红蛋白，症状为头痛、头晕与恶心。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Pickling Pastes -->
+        <div class="spec-panel" id="tab-pickling" role="tabpanel">
+          <div class="spec-grid">
+            <div class="spec-card">
+              <h3>酸洗膏含氢氟酸 (HF) 与硝酸 (HNO₃)</h3>
+              <p>用于不锈钢焊后清理，因使用频率不高而常被企业忽视 <strong>COSHH 评估</strong>。稀释氢氟酸即可造成深层剧痛灼伤，且<strong>痛感可能延迟长达 24 小时</strong>，极易延误救治；微量溅入眼睛即可致永久性损伤。</p>
+
+              <div class="wel-chart" aria-label="职业接触限值 WEL 对比">
+                <div>
+                  <div class="wel-row__label">
+                    <span>氢氟酸 HF (以氟化物计) — 8h TWA</span>
+                    <span class="mono">1.8 ppm</span>
+                  </div>
+                  <div class="wel-track"><div class="wel-fill wel-fill--hf" style="width: 45%"></div></div>
+                </div>
+                <div>
+                  <div class="wel-row__label">
+                    <span>氢氟酸 HF (以氟化物计) — 15min STEL</span>
+                    <span class="mono">3.0 ppm</span>
+                  </div>
+                  <div class="wel-track"><div class="wel-fill wel-fill--hf" style="width: 75%"></div></div>
+                </div>
+                <div>
+                  <div class="wel-row__label">
+                    <span>硝酸 HNO₃ — 8h TWA / 15min STEL</span>
+                    <span class="mono">2.0 / 4.0 ppm</span>
+                  </div>
+                  <div class="wel-track"><div class="wel-fill wel-fill--no" style="width: 100%"></div></div>
+                </div>
+              </div>
+
+              <p style="margin-top: 14px; font-size: 0.84rem;">
+                <strong>关键要求：</strong>一般通风需达到 <strong>5–10 次/小时换气</strong>；大面积作业考虑 LEV；避免在有限空间使用；PPE 须包括<strong>护喉全面屏</strong>（不可仅戴安全眼镜）、弹性袖口耐酸服、氯丁橡胶手套（Neoprene）与胶靴。
+              </p>
+            </div>
+
+            <div class="spec-card">
+              <h3>强制急救与应急响应（参考 INDG307）</h3>
+              <p><strong>前提红线：</strong>现场若未配备有效期内（保质期 2 年）的<strong>葡萄糖酸钙凝胶（Calcium Gluconate Gel）</strong>，<strong>严禁使用酸洗膏</strong>！</p>
+
+              <div class="firstaid-grid">
+                <div class="fa-box">
+                  <div class="fa-box__title">1. 皮肤接触</div>
+                  <p>急救员须先戴氯丁橡胶手套脱去污染衣物，立即涂抹并持续按摩<strong>葡萄糖酸钙凝胶</strong>，直至疼痛缓解后至少再坚持 <strong>15 分钟</strong>；转运医院途中持续用药。</p>
+                </div>
+                <div class="fa-box">
+                  <div class="fa-box__title">2. 眼部接触</div>
+                  <p>立即用清水持续冲洗<strong>至少 20 分钟</strong>，同时送往<strong>具备紧急眼科评估能力</strong>的急诊医院（须提前在风险评估中确认最近医院名称）。</p>
+                </div>
+                <div class="fa-box">
+                  <div class="fa-box__title">3. 气体吸入</div>
+                  <p>立即移至空气新鲜处，必要时进行复苏抢救，并立即送往急诊（A&amp;E）。</p>
+                </div>
+                <div class="fa-box">
+                  <div class="fa-box__title">4. 误食</div>
+                  <p><strong>切勿催吐！</strong>若伤者清醒，用清洁凉水持续漱口并立即送医。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Oxy-propane preheating -->
+        <div class="spec-panel" id="tab-preheat" role="tabpanel">
+          <div class="flow-steps" aria-label="氧-丙烷预热爆炸形成机理四阶段">
+            <div class="flow-step">
+              <div class="flow-step__num">STAGE 01</div>
+              <h4>未燃燃料穿过坡口</h4>
+              <p>预热时火焰外层看似正常燃烧，但中心未完全燃烧的丙烷燃料穿过焊缝坡口间隙，在工件背面聚集形成<strong>富燃料气体环境</strong>。</p>
+            </div>
+            <div class="flow-step">
+              <div class="flow-step__num">STAGE 02</div>
+              <h4>缺氧积聚于背面</h4>
+              <p>由于坡口背面氧气不足，混合气体无法在背面正常燃烧（移开割炬时有时可见坡口边缘仍有余焰）。</p>
+            </div>
+            <div class="flow-step">
+              <div class="flow-step__num">STAGE 03</div>
+              <h4>冷却吸入空气</h4>
+              <p>移开预热喷嘴后，背面未燃气体开始冷却收缩，并从周围（大型管体内部）<strong>吸入空气</strong>，与燃料重新混合。</p>
+            </div>
+            <div class="flow-step flow-step--boom">
+              <div class="flow-step__num">STAGE 04 · EXPLOSION</div>
+              <h4>进入爆炸极限并引爆</h4>
+              <p>混合气稀释至爆炸极限范围内，一旦重新引入点火源（例如再次点亮预热炬或起弧焊接），立即引发剧烈爆炸。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Electrical & Stray Currents -->
+        <div class="spec-panel" id="tab-electrical" role="tabpanel">
+          <div class="spec-grid">
+            <div class="spec-card">
+              <h3>正确回路 vs 杂散电流（Stray Currents）</h3>
+              <svg viewBox="0 0 460 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="杂散电流路径与正确接地对比示意图" style="width:100%; height:auto; margin-top:8px;">
+                <rect x="6" y="6" width="214" height="178" rx="6" fill="#E5F2F0" stroke="#9AC9C4"/>
+                <text x="20" y="28" fill="#0F6A64" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="700">✓ 正确：回线紧贴焊点</text>
+                <rect x="24" y="90" width="52" height="44" rx="4" fill="#162026"/>
+                <text x="34" y="116" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10">WELDER</text>
+                <rect x="116" y="76" width="82" height="58" rx="3" fill="#CBD5DC" stroke="#516673"/>
+                <path d="M76 102 L144 102" stroke="#C45D14" stroke-width="3"/>
+                <path d="M144 114 L76 114" stroke="#0F6A64" stroke-width="3"/>
+                <circle cx="148" cy="108" r="5" fill="#C45D14"/>
+                <text x="20" y="160" fill="#0F6A64" font-family="Noto Sans SC, sans-serif" font-size="11">清洁金属表面 · 路径最短</text>
+
+                <rect x="240" y="6" width="214" height="178" rx="6" fill="#FCECE9" stroke="#ECB6B0"/>
+                <text x="254" y="28" fill="#B42318" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="700">✕ 错误：夹在锈蚀处/栏杆</text>
+                <rect x="258" y="90" width="52" height="44" rx="4" fill="#162026"/>
+                <text x="268" y="116" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10">WELDER</text>
+                <rect x="350" y="76" width="82" height="58" rx="3" fill="#CBD5DC" stroke="#516673"/>
+                <path d="M310 100 L382 100" stroke="#C45D14" stroke-width="3"/>
+                <path d="M382 100 C382 152, 284 152, 284 134" stroke="#B42318" stroke-width="2.5" stroke-dasharray="5 4"/>
+                <circle cx="382" cy="100" r="5" fill="#C45D14"/>
+                <text x="254" y="160" fill="#B42318" font-family="Noto Sans SC, sans-serif" font-size="11">产生杂散电流 · 触电/灼伤/失火</text>
+              </svg>
+            </div>
+
+            <div class="spec-card">
+              <h3>高触电风险场景强制要求</h3>
+              <ul class="o2-note-list">
+                <li><strong>标准与绝缘：</strong>设备符合 BS/ISO 标准；固定设备由胜任人员安装；定期检查电缆、接头、焊钳/焊枪及回线绝缘层无破损。</li>
+                <li><strong>避免错误夹持：</strong>大型结构与管网作业中，切勿将回线夹在非工件本身的栏杆、管道或结构框架上，且回线应夹在<strong>清洁金属</strong>上。</li>
+                <li><strong>潮湿/金属容器内/趴卧工件：</strong>必须提供<strong>绝缘垫或干燥平台</strong>（如木托盘或橡胶垫，尺寸足以覆盖跪/卧姿态）；穿戴干燥干净的手套与覆盖四肢的工作服。</li>
+                <li><strong>MMA 空载电压限制：</strong>手工电弧焊（MMA）建议配备<strong>空载电压限制装置（VRD）</strong>，降低误触焊条触电风险。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Maintenance Timeline & Interactive Compliance Checklist -->
+    <section class="guide-section" id="checklist">
+      <div class="container">
+        <div class="guide-section__head">
+          <div class="section-kicker">05 · Compliance Cycle &amp; Checklist</div>
+          <h2 class="section-title">维护周期时间轴与现场自查清单</h2>
+          <p class="section-lead">合规并非一次性投入。下图汇总了 HSE 规定的关键检查、健康监护与档案保存周期；下方清单支持本地自动保存进度，可直接打印用于现场巡检。</p>
+        </div>
+
+        <div class="timeline-grid" aria-label="HSE 合规周期时间轴">
+          <div class="tl-card">
+            <div class="tl-card__period">每日</div>
+            <h4 class="tl-card__title">班前目视检查</h4>
+            <p>检查焊机、电缆、LEV 软管与风口、RPE 密封与滤材有无损坏。</p>
+          </div>
+          <div class="tl-card tl-card--amber">
+            <div class="tl-card__period">6 &amp; 12 周</div>
+            <h4 class="tl-card__title">哮喘问卷随访</h4>
+            <p>不锈钢等致喘物作业开始后第 6 与 12 周进行呼吸问卷随访。</p>
+          </div>
+          <div class="tl-card tl-card--amber">
+            <div class="tl-card__period">每年</div>
+            <h4 class="tl-card__title">肺功能与问卷</h4>
+            <p>基线检查后每年进行职业哮喘问卷与肺活量测定（Spirometry）。</p>
+          </div>
+          <div class="tl-card tl-card--teal">
+            <div class="tl-card__period">≤ 14 个月</div>
+            <h4 class="tl-card__title">LEV 全面检定</h4>
+            <p>由胜任通风工程师执行彻底检验与测试（TExT），故障立即修复。</p>
+          </div>
+          <div class="tl-card tl-card--teal">
+            <div class="tl-card__period">≥ 5 年</div>
+            <h4 class="tl-card__title">LEV 记录保存</h4>
+            <p>保存所有检验与测试报告至少 5 年，复盘故障模式以预防性维护。</p>
+          </div>
+          <div class="tl-card tl-card--crimson">
+            <div class="tl-card__period">≥ 40 年</div>
+            <h4 class="tl-card__title">健康档案保存</h4>
+            <p>建议为接触致癌烟尘员工建立并保留个人健康档案至少 40 年。</p>
+          </div>
+        </div>
+
+        <div class="checklist-shell">
+          <div class="checklist-toolbar">
+            <div class="checklist-meter">
+              <strong id="cl-progress-text">已完成 0 / 12 项（0%）</strong>
+              <div class="meter-bar" aria-hidden="true">
+                <div class="meter-bar__fill" id="cl-progress-fill"></div>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="cl-reset-btn">重置勾选</button>
+              <button type="button" class="btn btn-primary btn-sm" id="cl-print-btn">打印清单</button>
+            </div>
+          </div>
+
+          <div class="checklist-groups" id="checklist-groups">
+            <!-- Populated by welding-app.js with localStorage persistence -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Interactive Mastery Quiz -->
+    <section class="guide-section guide-section--alt" id="quiz">
+      <div class="container">
+        <div class="guide-section__head">
+          <div class="section-kicker">06 · Check Your Understanding</div>
+          <h2 class="section-title">掌握度情景自测</h2>
+          <p class="section-lead">完成以下 5 道基于真实 HSE 焊接规定的情景题，检验您是否真正掌握关键合规红线。</p>
+        </div>
+
+        <div class="quiz-shell" id="quiz-container">
+          <!-- Populated by welding-app.js -->
+        </div>
+
+        <div class="quiz-summary" id="quiz-summary">
+          <span id="quiz-score-text">已作答 0 / 5 题 · 正确 0 题</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="quiz-reset-btn">重新作答</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: Filterable HSE Resources Library -->
+    <section class="guide-section" id="resources">
+      <div class="container">
+        <div class="guide-section__head">
+          <div class="section-kicker">07 · Official References</div>
+          <h2 class="section-title">HSE 官方资源索引库</h2>
+          <p class="section-lead">整理自 <a href="https://www.hse.gov.uk/welding/resources.htm" target="_blank" rel="noopener noreferrer" style="color:var(--accent-teal); text-decoration:underline;">HSE Welding Resources</a> 及各子页面引用的核心出版物、COSHH 指导页、研究报告与视频。</p>
+        </div>
+
+        <div class="res-filters" id="res-filters" role="group" aria-label="资源分类筛选">
+          <button type="button" class="opt-btn is-selected" data-cat="all">全部资源</button>
+          <button type="button" class="opt-btn" data-cat="publication">出版物 HSG / INDG</button>
+          <button type="button" class="opt-btn" data-cat="coshh">COSHH 指导页 (WL)</button>
+          <button type="button" class="opt-btn" data-cat="guidance">专题信息文档</button>
+          <button type="button" class="opt-btn" data-cat="research">研究报告 RR / IARC</button>
+          <button type="button" class="opt-btn" data-cat="media">视频与行业链接</button>
+        </div>
+
+        <div class="res-grid" id="res-grid">
+          <!-- Populated by welding-app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong>EHS Guidebook</strong> · 专题 01：焊接与切割安全（Welding）
+        </div>
+        <div class="footer-links">
+          <a href="../../index.html">← 返回专题库首页</a>
+          <a href="https://www.hse.gov.uk/welding/index.htm" target="_blank" rel="noopener noreferrer">HSE Welding 源页 ↗</a>
+          <a href="https://www.hse.gov.uk/welding/welding-controls.htm" target="_blank" rel="noopener noreferrer">Controlling the risks ↗</a>
+          <a href="https://www.hse.gov.uk/welding/resources.htm" target="_blank" rel="noopener noreferrer">HSE Resources ↗</a>
+        </div>
+      </div>
+      <div class="footer-note">
+        数据与技术要求依据英国健康与安全执行局（HSE）公开指南整理（Open Government Licence v3.0）。本文档用于知识学习与可视化导览，现场执行前请结合企业风险评估与当地适用法规核实最新要求。
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/welding-app.js"></script>
+</body>
+</html>

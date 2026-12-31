@@ -1,0 +1,46 @@
+# EHS Guidebook — 职业健康与安全交互式专题库
+
+一个面向 GitHub Pages 发布的静态、可视化、交互式 EHS（环境、健康与安全）专题指南站点。项目采用原生 HTML / CSS / JavaScript 构建，无需任何构建步骤，推送到 GitHub 后即可直接通过 GitHub Pages 部署访问。
+
+## 已发布专题
+
+1. **[01 · 焊接与切割安全（Welding）](./topics/welding/index.html)**
+   - **权威依据**：[UK HSE — Welding](https://www.hse.gov.uk/welding/index.htm) 及其引用的核心资源（COSHH Essentials WL 系列、HSG139、EIS45、INDG307、IARC Volume 118 等）。
+   - **交互特色**：
+     - 焊接控制层级与合规决策向导（按频率、场所、工艺、材质、时长动态生成 LEV/RPE/健康监护方案）
+     - 焊接人体健康风险交互图谱（点击部位查看急性/慢性危害与防护要求）
+     - 移动式 LEV 捕获区与呼吸带气流可视化模拟器
+     - 专项风险深潜（有限空间窒息、酸洗膏氢氟酸急救与 WEL 对比、氧-丙烷预热爆炸机理、电气与杂散电流）
+     - 可保存进度的现场合规自查清单（`localStorage` + 打印友好）
+     - 情景掌握度自测（5 题即时解析）
+     - 可筛选的 HSE 官方资源索引库
+
+## 目录结构
+
+```text
+EHS-Guidebook/
+├── .nojekyll                   # 禁用 GitHub Pages Jekyll 构建
+├── index.html                  # 专题库首页（可扩展多专题入口）
+├── assets/
+│   ├── css/
+│   │   ├── global.css          # 全局设计令牌、排版与响应式布局
+│   │   └── welding.css         # 焊接专题交互组件与可视化样式
+│   └── js/
+│       ├── main.js             # 首页与通用交互
+│       └── welding-app.js      # 焊接专题交互决策器、模拟器、清单与测验逻辑
+└── topics/
+    └── welding/
+        └── index.html          # 专题 01：焊接安全交互式指南
+```
+
+## GitHub Pages 发布步骤
+
+1. 将本仓库代码提交并推送至 GitHub 仓库 `Withyouu/EHS-Guidebook` 的 `main` 分支。
+2. 打开仓库的 **Settings → Pages**。
+3. 在 **Build and deployment** 下选择 **Deploy from a branch**。
+4. Branch 选择 `main`，目录选择 `/ (root)`，点击 **Save**。
+5. 等待约 1 分钟后即可通过 `https://withyouu.github.io/EHS-Guidebook/` 访问。
+
+## 免责声明与版权说明
+
+本站点内容整理自英国健康与安全执行局（HSE）公开指南（依据 Open Government Licence v3.0 开放许可），旨在通过可视化与交互方式辅助理解与学习。具体作业合规要求请以所在国家/地区现行法律法规及 HSE 原始官方文件为准。
