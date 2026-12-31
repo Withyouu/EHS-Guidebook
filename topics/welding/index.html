@@ -295,7 +295,7 @@
         <div class="guide-section__head">
           <div class="section-kicker">03 · Interactive Airflow Schematic</div>
           <h2 class="section-title">LEV 捕获区与呼吸带可视化模拟</h2>
-          <p class="section-lead">移动式 LEV（Swing-arm hood）严重依赖焊工的正确摆放。拖动滑块模拟抽风罩与焊接电弧的距离及位置，观察烟尘是否进入焊工呼吸带（Breathing Zone）。</p>
+          <p class="section-lead">移动式 LEV（Swing-arm hood）依赖焊工随焊缝正确摆放。拖动滑块观察抽风罩相对位置变化对烟尘轨迹的影响。<strong>注：本图仅供相对位置与气流方向定性示意，非法定距离标准值。</strong>（依据：<a href="https://www.hse.gov.uk/welding/protect-your-workers/training.htm" target="_blank" rel="noopener noreferrer" style="color:var(--accent-teal); text-decoration:underline;">HSE Training</a> / <a href="https://www.hse.gov.uk/welding/welding-controls.htm" target="_blank" rel="noopener noreferrer" style="color:var(--accent-teal); text-decoration:underline;">Controlling the risks</a>）</p>
         </div>
 
         <div class="sim-layout">
@@ -350,7 +350,7 @@
             <div class="range-group">
               <div class="range-label">
                 <span>抽风罩距焊点水平位置</span>
-                <span class="mono" id="sim-dist-val">近距离（理想）</span>
+                <span class="mono" id="sim-dist-val">理想捕获区（定性示意）</span>
               </div>
               <input type="range" id="sim-dist-slider" class="range-input" min="0" max="100" value="18" aria-label="抽风罩距离焊点滑块">
             </div>
@@ -419,13 +419,14 @@
               <h3>缺氧窒息：无声无息的“数秒昏迷”</h3>
               <p>TIG/MIG/MAG 使用的氩气、氦气、氮气等惰性保护气或背面吹扫（Purge Gas）气体大多<strong>无色无味</strong>。哪怕只是将<strong>头和肩部</strong>伸入容器或管道内，也可能在无咳嗽、无喘息警告的情况下数秒内丧失意识，完全无法自救。</p>
 
-              <div class="o2-meter" aria-label="氧气浓度风险区间">
+              <div class="o2-meter" aria-label="氧气浓度风险定性区间">
                 <div class="o2-bar">
-                  <div class="o2-zone o2-zone--fatal">&lt; 10% 瞬间昏迷/死亡</div>
-                  <div class="o2-zone o2-zone--danger">10–19.5% 缺氧/眩晕</div>
-                  <div class="o2-zone o2-zone--normal">20.8% 正常</div>
-                  <div class="o2-zone o2-zone--fire">&gt; 23.5% 富氧爆燃</div>
+                  <div class="o2-zone o2-zone--fatal">无氧环境<br>数秒内昏迷</div>
+                  <div class="o2-zone o2-zone--danger">部分缺氧<br>疲劳/神志不清</div>
+                  <div class="o2-zone o2-zone--normal">正常空气<br>20.8% O₂</div>
+                  <div class="o2-zone o2-zone--fire">富氧增氧<br>极高火灾风险</div>
                 </div>
+                <p style="font-size:0.78rem; color:var(--text-muted); margin:6px 0 0;">依据 <a href="https://www.hse.gov.uk/welding/asphyxiation-hazards.htm" target="_blank" rel="noopener noreferrer" style="color:var(--accent-teal); text-decoration:underline;">HSE Asphyxiation hazards (EIS45)</a>：原文仅列明正常空气浓度 20.8% O₂，具体作业限值请以当地有限空间法规及风险评估为准。</p>
               </div>
 
               <ul class="o2-note-list">
@@ -698,7 +699,7 @@
         </div>
       </div>
       <div class="footer-note">
-        数据与技术要求依据英国健康与安全执行局（HSE）公开指南整理（Open Government Licence v3.0）。本文档用于知识学习与可视化导览，现场执行前请结合企业风险评估与当地适用法规核实最新要求。
+        本专题内容依据英国健康与安全执行局（UK HSE）《Welding》专题及相关已核读子页面整理（涉及具体标准与未读 PDF 已在资源索引库中标注读取状态）。本站点仅供安全学习与内部交流参考，实际作业必须遵循当地现行法律法规及企业书面风险评估。
       </div>
     </div>
   </footer>

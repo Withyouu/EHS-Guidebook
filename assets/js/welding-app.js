@@ -477,13 +477,12 @@ function initLevSimulator() {
       return;
     }
 
-    // Good orientation, evaluate distance
-    const distCm = Math.round(15 + val * 0.65);
+    // Good orientation, evaluate relative capture position (qualitative only)
     rulerLine.setAttribute('x2', String(Math.round(370 + tx)));
-    rulerText.textContent = `DIST ≈ ${distCm} cm`;
 
     if (val <= 35) {
-      distVal.textContent = `近距离（约 ${distCm} cm）`;
+      distVal.textContent = '理想捕获区（定性示意）';
+      rulerText.textContent = 'WITHIN CAPTURE ZONE';
       zonePoly.setAttribute('fill', '#4DC4B8');
       zonePoly.setAttribute('stroke', '#4DC4B8');
       const hx = 370 + tx;
@@ -496,7 +495,8 @@ function initLevSimulator() {
       statusTitle.textContent = '✓ 烟尘有效捕获（推荐状态）';
       statusDesc.textContent = '焊点位于抽风罩捕获区内，气流稳定将烟尘引离呼吸带。仍须留意是否有可见逃逸烟雾或臭氧异味。';
     } else if (val <= 65) {
-      distVal.textContent = `偏远（约 ${distCm} cm）`;
+      distVal.textContent = '捕获效率下降（偏远示意）';
+      rulerText.textContent = 'PARTIAL ESCAPE';
       zonePoly.setAttribute('fill', '#E87A2B');
       zonePoly.setAttribute('stroke', '#E87A2B');
       const hx = 370 + tx;
@@ -508,7 +508,8 @@ function initLevSimulator() {
       statusTitle.textContent = '⚠ 捕获效率下降，存在逃逸烟尘';
       statusDesc.textContent = '部分烟尘逃出捕获区，可能扩散至呼吸带与车间。请立即拉近抽风罩，若无法拉近则必须加配 RPE。';
     } else {
-      distVal.textContent = `过远（约 ${distCm} cm）`;
+      distVal.textContent = '超出捕获区（过远示意）';
+      rulerText.textContent = 'OUTSIDE CAPTURE ZONE';
       zonePoly.setAttribute('fill', '#E5483D');
       zonePoly.setAttribute('stroke', '#E5483D');
       plumeGroup.innerHTML = `
@@ -517,7 +518,7 @@ function initLevSimulator() {
       `;
       statusBox.className = 'sim-status-box is-danger';
       statusTitle.textContent = '✕ 超出捕获区，LEV 基本失效';
-      statusDesc.textContent = '抽风罩距焊点过远，无法形成有效捕捉风速，焊工暴露于高浓度致癌烟尘中！必须挪近 LEV 并佩戴合适 RPE。';
+      statusDesc.textContent = '抽风罩距焊点过远，无法形成有效捕捉气流，焊工暴露于高浓度致癌烟尘中。必须挪近 LEV 并佩戴合适 RPE。';
     }
   }
 
@@ -798,97 +799,97 @@ function initResourcesLibrary() {
     {
       code: 'HSE INDEX',
       cat: 'guidance',
-      catLabel: '专题主页',
+      catLabel: '专题主页 · 已核读',
       title: 'Welding — HSE Topic Hub',
-      desc: '本专题的总源头页面，涵盖焊接风险、窒息、预热、酸洗、切割与资源入口。',
+      desc: '本专题总入口页，罗列焊接烟尘防护、窒息、预热、酸洗、切割与资源链接。',
       url: 'https://www.hse.gov.uk/welding/index.htm',
     },
     {
       code: 'WL SERIES',
       cat: 'coshh',
-      catLabel: 'COSHH 指导页',
+      catLabel: 'COSHH 指导页 · 索引已核读',
       title: 'COSHH Essentials for Welding, Cutting & Allied Tasks',
-      desc: '包含 WL2（受限空间）、WL3（烟尘控制）、WL14–16（切割/气刨）及 WL21（酸洗膏）等实操单页。',
+      desc: 'HSE 索引页列示 WL2、WL3、WL14–16、WL18–21 等指导页（各 PDF 正文请点击官网查阅）。',
       url: 'https://www.hse.gov.uk/pubns/guidance/wlseries.htm',
     },
     {
       code: 'EIS45',
       cat: 'guidance',
-      catLabel: '信息文档',
+      catLabel: '信息文档 · 网页已核读',
       title: 'Asphyxiation hazards in welding and allied processes',
-      desc: '详述惰性气体吹扫/保护焊导致的缺氧窒息机理、远程封堵及无需入舱检测措施。',
+      desc: '详述惰性气体吹扫/保护焊导致的缺氧窒息机理、正常空气 20.8% O₂ 及无需入舱检测措施。',
       url: 'https://www.hse.gov.uk/welding/asphyxiation-hazards.htm',
     },
     {
       code: 'PICKLING',
       cat: 'guidance',
-      catLabel: '信息文档',
+      catLabel: '信息文档 · 网页已核读',
       title: 'Post weld cleaning using pickling pastes',
-      desc: '氢氟酸与硝酸 WEL 限值、通风要求、防溅 PPE 及葡萄糖酸钙凝胶强制急救规范。',
+      desc: '氢氟酸与硝酸 WEL 限值、5–10 次/小时换气、防溅 PPE 及葡萄糖酸钙凝胶强制急救规范。',
       url: 'https://www.hse.gov.uk/welding/post-weld-cleaning.htm',
     },
     {
       code: 'PREHEAT',
       cat: 'guidance',
-      catLabel: '信息文档',
+      catLabel: '信息文档 · 网页已核读',
       title: 'The safe use of oxy-propane preheating',
-      desc: '解析未燃燃料穿过焊缝坡口冷却吸气后引发爆炸的形成机理及预防指南。',
+      desc: '解析未燃燃料穿过焊缝坡口冷却吸气后进入爆炸极限的 4 阶段形成机理。',
       url: 'https://www.hse.gov.uk/welding/oxy-propane-preheating.htm',
     },
     {
       code: 'HSG139',
       cat: 'publication',
-      catLabel: 'HSE 出版物',
+      catLabel: '仅收录链接 · 未读全文',
       title: 'Safe use of compressed gases in welding & flame cutting',
-      desc: '焊接与火焰切割压缩气瓶的储存、搬运、减压阀及安全使用权威指南。',
+      desc: 'HSE Resources 页面列示的压缩气瓶安全使用出版物，具体条款请查阅原文。',
       url: 'https://www.hse.gov.uk/welding/resources.htm',
     },
     {
       code: 'HSG129',
       cat: 'publication',
-      catLabel: 'HSE 出版物',
+      catLabel: '仅收录链接 · 未读全文',
       title: 'Health and safety in engineering workshops',
-      desc: '机加与焊接工程车间综合健康安全管理指南。',
+      desc: 'HSE Resources 页面列示的工程车间综合健康安全出版物，具体条款请查阅原文。',
       url: 'https://www.hse.gov.uk/welding/resources.htm',
     },
     {
       code: 'INDG327 / 297',
       cat: 'publication',
-      catLabel: 'HSE 小册子',
+      catLabel: '仅收录链接 · 未读全文',
       title: 'Take care with acetylene & Gas welding safety',
-      desc: '乙炔气体风险管控与气焊/气割作业安全简明手册。',
+      desc: 'HSE Resources 页面列示的乙炔与气焊/气割安全简明指导，具体内容请查阅原文。',
       url: 'https://www.hse.gov.uk/welding/resources.htm',
     },
     {
       code: 'INDG314 / 390',
       cat: 'publication',
-      catLabel: 'HSE 小册子',
+      catLabel: '仅收录链接 · 未读全文',
       title: 'Hot work on small tanks & Handling welding sets',
-      desc: '小型罐体/桶类动火作业风险警示，以及便携焊机搬运人体工效指导。',
+      desc: 'HSE Resources 页面列示的小型罐体动火与焊机搬运指南，具体内容请查阅原文。',
       url: 'https://www.hse.gov.uk/welding/resources.htm',
     },
     {
       code: 'IARC VOL 118',
       cat: 'research',
-      catLabel: '研究报告',
+      catLabel: '仅收录链接 · 结论已由 HSE 核实',
       title: 'Welding, Molybdenum Trioxide & Indium Tin Oxide',
-      desc: '将所有焊接烟尘列为 Group 1 致癌物的国际癌症研究机构评估专著。',
+      desc: 'HSE 健康风险页面引用的致癌性评估专著（Group 1 结论已在 HSE 网页正文核读）。',
       url: 'https://www.hse.gov.uk/welding/resources.htm',
     },
     {
       code: 'RR683 / RR770',
       cat: 'research',
-      catLabel: '研究报告',
+      catLabel: '仅收录链接 · 未读 PDF',
       title: 'Effective control of gas shielded arc & stainless steel fume',
-      desc: 'HSE 委托开展的气体保护焊烟尘有效控制及不锈钢焊接暴露调研报告。',
+      desc: 'HSE Resources 页面列示的研究报告 PDF 链接，具体数据请点击官网原文核查。',
       url: 'https://www.hse.gov.uk/welding/resources.htm',
     },
     {
       code: 'VIDEO / BOHS',
       cat: 'media',
-      catLabel: '视频与工具',
+      catLabel: '仅收录链接 · 视频/外部工具',
       title: 'Phil Hydes 哮喘案例 & Stop welding fume causing cancer',
-      desc: 'HSE 官方培训警示视频及 BOHS Breathe Freely 行业防护倡议与 LEV 选型工具。',
+      desc: 'HSE Resources 页面列示的官方视频与 BOHS Breathe Freely / LEV 选型工具链接。',
       url: 'https://www.hse.gov.uk/welding/resources.htm',
     },
   ];
