@@ -36,10 +36,16 @@ function initTaskStudio() {
   const description = document.getElementById('task-stage-description');
   const points = document.getElementById('task-stage-points');
   const source = document.getElementById('task-stage-source');
-  if (!taskButtons.length || !stageButtons.length || !kicker || !title || !description || !points || !source) return;
+  const currentTitle = document.getElementById('task-current-title');
+  const currentDescription = document.getElementById('task-current-description');
+  const currentStep = document.getElementById('task-current-step');
+  if (!taskButtons.length || !stageButtons.length || !kicker || !title || !description || !points || !source
+    || !currentTitle || !currentDescription || !currentStep) return;
 
   const taskTypes = {
     handling: {
+      label: '搬运、推拉',
+      summary: '物料移动、取放与用力',
       stages: {
         observe: {
           title: '观察搬运任务的全过程',
@@ -62,6 +68,8 @@ function initTaskStudio() {
       },
     },
     repetitive: {
+      label: '重复性上肢任务',
+      summary: '重复动作、用力与姿势',
       stages: {
         observe: {
           title: '观察重复动作如何与用力、姿势叠加',
@@ -84,6 +92,8 @@ function initTaskStudio() {
       },
     },
     dse: {
+      label: 'DSE 工作站',
+      summary: '屏幕设备、工位与使用方式',
       stages: {
         observe: {
           title: '评估整个工作站和实际工作方式',
@@ -106,6 +116,8 @@ function initTaskStudio() {
       },
     },
     organisation: {
+      label: '工作节奏与组织',
+      summary: '工作量、时限与任务变化',
       stages: {
         observe: {
           title: '观察工作量、节奏与任务安排',
@@ -138,7 +150,8 @@ function initTaskStudio() {
   let selectedStage = 'observe';
 
   function render() {
-    const stage = taskTypes[selectedTask].stages[selectedStage];
+    const task = taskTypes[selectedTask];
+    const stage = task.stages[selectedStage];
     taskButtons.forEach((button) => {
       const selected = button.dataset.taskType === selectedTask;
       button.classList.toggle('is-selected', selected);
@@ -148,7 +161,15 @@ function initTaskStudio() {
       const selected = button.dataset.taskStage === selectedStage;
       button.classList.toggle('is-selected', selected);
       button.setAttribute('aria-pressed', String(selected));
+      if (selected) {
+        button.setAttribute('aria-current', 'step');
+      } else {
+        button.removeAttribute('aria-current');
+      }
     });
+    currentTitle.textContent = task.label;
+    currentDescription.textContent = task.summary;
+    currentStep.textContent = `阶段 ${Object.keys(stageLabels).indexOf(selectedStage) + 1} / ${Object.keys(stageLabels).length}`;
     kicker.textContent = stageLabels[selectedStage];
     title.textContent = stage.title;
     description.textContent = stage.description;
