@@ -20,6 +20,10 @@
 ```text
 EHS-Guidebook/
 ├── .nojekyll                   # 禁用 GitHub Pages Jekyll 构建
+├── AGENTS.md                   # AI 助手与协作者开发规范
+├── README.md                   # 项目说明与部署指南
+├── docs/
+│   └── TOPIC_GUIDE.md          # 新增专题详细手册与提示词模板
 ├── index.html                  # 专题库首页（可扩展多专题入口）
 ├── assets/
 │   ├── css/
@@ -32,6 +36,12 @@ EHS-Guidebook/
     └── welding/
         └── index.html          # 专题 01：焊接安全交互式指南
 ```
+
+## 新增专题规范
+
+如需在本仓库继续补充其他 EHS 专题（或使用其他 AI 模型协作开发），请先参阅：
+- **[AGENTS.md](./AGENTS.md)**：项目架构、设计令牌、防幻觉要求与交付自检红线。
+- **[docs/TOPIC_GUIDE.md](./docs/TOPIC_GUIDE.md)**：可直接复制的新增专题提示词模板、交互选型建议与验证命令。
 
 ## GitHub Pages 发布步骤
 
