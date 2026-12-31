@@ -93,19 +93,47 @@
           <p class="section-lead">选择最接近的工作类型，依次观察任务、听取执行者经验，并讨论工作设计上的改进方向。这里不计算风险分数，也不诊断健康问题。</p>
         </header>
         <div class="task-studio">
-          <aside class="task-selector panel">
-            <h3>选择任务类型</h3>
-            <p>先从实际工作出发，不按症状或个人特征给任务贴标签。</p>
+          <aside class="task-selector">
+            <div class="task-selector__heading">
+              <span class="task-step-label">01 / 选择任务</span>
+              <h3>从正在做的工作开始</h3>
+              <p>按实际任务选择，不按症状或个人特征给员工贴标签。</p>
+            </div>
             <div class="task-type-options" role="group" aria-label="选择任务类型">
-              <button type="button" class="task-type is-selected" data-task-type="handling" aria-pressed="true">搬运、推拉</button>
-              <button type="button" class="task-type" data-task-type="repetitive" aria-pressed="false">重复性上肢任务</button>
-              <button type="button" class="task-type" data-task-type="dse" aria-pressed="false">DSE 工作站</button>
-              <button type="button" class="task-type" data-task-type="organisation" aria-pressed="false">工作节奏与组织</button>
+              <button type="button" class="task-type is-selected" data-task-type="handling" aria-pressed="true">
+                <span class="task-type__index" aria-hidden="true">A</span>
+                <span class="task-type__copy"><strong>搬运、推拉</strong><small>物料移动、取放与用力</small></span>
+                <span class="task-type__mark" aria-hidden="true">✓</span>
+              </button>
+              <button type="button" class="task-type" data-task-type="repetitive" aria-pressed="false">
+                <span class="task-type__index" aria-hidden="true">B</span>
+                <span class="task-type__copy"><strong>重复性上肢任务</strong><small>重复动作、用力与姿势</small></span>
+                <span class="task-type__mark" aria-hidden="true">✓</span>
+              </button>
+              <button type="button" class="task-type" data-task-type="dse" aria-pressed="false">
+                <span class="task-type__index" aria-hidden="true">C</span>
+                <span class="task-type__copy"><strong>DSE 工作站</strong><small>屏幕设备、工位与使用方式</small></span>
+                <span class="task-type__mark" aria-hidden="true">✓</span>
+              </button>
+              <button type="button" class="task-type" data-task-type="organisation" aria-pressed="false">
+                <span class="task-type__index" aria-hidden="true">D</span>
+                <span class="task-type__copy"><strong>工作节奏与组织</strong><small>工作量、时限与任务变化</small></span>
+                <span class="task-type__mark" aria-hidden="true">✓</span>
+              </button>
             </div>
           </aside>
           <div class="task-workbench">
+            <div class="task-current" aria-live="polite">
+              <div>
+                <span class="task-step-label">02 / 选择观察阶段</span>
+                <p class="task-current__label">当前任务</p>
+                <h3 id="task-current-title">搬运、推拉</h3>
+                <p class="task-current__summary" id="task-current-description">物料移动、取放与用力</p>
+              </div>
+              <span class="task-current__step" id="task-current-step">阶段 1 / 3</span>
+            </div>
             <div class="task-stage-nav" role="group" aria-label="任务观察步骤">
-              <button type="button" class="task-stage is-selected" data-task-stage="observe" aria-pressed="true"><span>01</span>观察任务</button>
+              <button type="button" class="task-stage is-selected" data-task-stage="observe" aria-pressed="true" aria-current="step"><span>01</span>观察任务</button>
               <button type="button" class="task-stage" data-task-stage="listen" aria-pressed="false"><span>02</span>听取经验</button>
               <button type="button" class="task-stage" data-task-stage="redesign" aria-pressed="false"><span>03</span>讨论改进</button>
             </div>
@@ -120,7 +148,7 @@
               </ul>
               <a id="task-stage-source" href="https://www.hse.gov.uk/msd/manual-handling/index.htm" target="_blank" rel="noopener noreferrer">HSE：Manual handling at work ↗</a>
             </article>
-            <p class="task-studio-note">观察和讨论用于确定进一步评估方向；筛查工具、互动提示和员工反馈均不能单独构成完整风险评估或医学判断。</p>
+            <p class="task-studio-note">把观察到的情况与执行者经验结合起来，确定需要进一步评估或试行的改变。互动提示不构成完整风险评估或医学判断。</p>
           </div>
         </div>
       </div>
