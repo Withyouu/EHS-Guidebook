@@ -35,6 +35,7 @@
         <a href="../../index.html" class="nav-link">← 返回专题库</a>
         <a href="../../topics/welding/index.html" class="nav-link">01 焊接安全</a>
         <a href="../../topics/msd/index.html" class="nav-link">02 肌肉骨骼疾病</a>
+        <a href="#energy-map" class="nav-link is-active">能源路径</a>
       </nav>
     </div>
   </header>
@@ -85,7 +86,7 @@
     <nav class="chapter-nav" aria-label="本专题章节导航">
       <div class="container">
         <div class="chapter-nav__inner">
-          <a href="#scenarios" class="chapter-pill is-active">作业风险判读</a>
+          <a href="#energy-map" class="chapter-pill is-active">能源路径与控制边界</a>
           <a href="#controls" class="chapter-pill">关键控制路径</a>
           <a href="#maintenance" class="chapter-pill">设备维护与 PAT</a>
           <a href="#checklist" class="chapter-pill">现场自查</a>
@@ -95,17 +96,16 @@
       </div>
     </nav>
 
-    <section class="guide-section" id="scenarios">
+    <section class="guide-section" id="energy-map">
       <div class="container">
         <div class="guide-section__head">
-          <div class="section-kicker">01 · Hazard pathways</div>
-          <h2 class="section-title">选择作业情景，识别危险路径</h2>
-          <p class="section-lead">选择与现场最接近的情景，查看 HSE 对应的危险路径和控制提示。内容用于学习与沟通，不构成现场风险评估或电气作业授权。</p>
+          <div class="section-kicker">01 · Energy paths &amp; control boundaries</div>
+          <h2 class="section-title">沿着能源路径，找到必须控制的边界</h2>
+          <p class="section-lead">不同作业的危险能源和暴露路径不同。选择情景，查看危险如何到达作业区域、关键控制边界在哪里，以及现场需要落实哪些控制。</p>
         </div>
-
-        <div class="interactive-layout">
-          <div class="panel">
-            <h3>作业情景</h3>
+        <div class="energy-workbench">
+          <aside class="scenario-selector panel">
+            <h3>选择作业情景</h3>
             <div class="scenario-options" role="group" aria-label="选择作业情景">
               <button type="button" class="scenario-option is-selected" data-scenario="installation" aria-pressed="true">在设备或装置上作业</button>
               <button type="button" class="scenario-option" data-scenario="overhead" aria-pressed="false">架空电力线附近</button>
@@ -113,26 +113,47 @@
               <button type="button" class="scenario-option" data-scenario="portable" aria-pressed="false">使用移动式电动设备</button>
               <button type="button" class="scenario-option" data-scenario="explosive" aria-pressed="false">可能存在爆炸性环境</button>
             </div>
-          </div>
-          <div>
-            <div class="scenario-output" id="scenario-output" aria-live="polite"></div>
-            <figure class="risk-path">
-              <svg viewBox="0 0 760 180" role="img" aria-labelledby="risk-path-title risk-path-desc">
-                <title id="risk-path-title">电气危险路径示意图</title>
-                <desc id="risk-path-desc">由危险源，经暴露或故障路径，导致伤害或损害的定性示意。</desc>
-                <rect class="risk-path__node risk-path__node--source" x="10" y="35" width="200" height="110" rx="8"></rect>
-                <path class="risk-path__arrow" d="M215 90h55m-12-10 12 10-12 10"></path>
-                <rect class="risk-path__node risk-path__node--exposure" x="280" y="35" width="200" height="110" rx="8"></rect>
-                <path class="risk-path__arrow" d="M485 90h55m-12-10 12 10-12 10"></path>
-                <rect class="risk-path__node risk-path__node--harm" x="550" y="35" width="200" height="110" rx="8"></rect>
-                <text class="risk-path__label" data-stage="0" x="110" y="90">电气设备</text>
-                <text class="risk-path__label" data-stage="1" x="380" y="90">隔离与验证</text>
-                <text class="risk-path__label" data-stage="2" x="650" y="90">伤害</text>
-              </svg>
-              <figcaption>危险源 → 暴露 / 故障路径 → 可能后果。仅供定性示意，非法定标准值。</figcaption>
-            </figure>
+            <p class="scenario-selector__note">情景用于学习危险路径；不能替代现场风险评估、作业许可或胜任人员的判断。</p>
+          </aside>
+          <div class="energy-map-panel">
+            <div class="energy-map-heading" aria-live="polite">
+              <span class="eyebrow-mono" id="scenario-kicker">ENERGY PATH · 01</span>
+              <h3 id="scenario-title">在电气设备、机械或装置上作业</h3>
+              <p id="scenario-summary">只有具备与任务复杂程度相称能力的人员，才能按计划实施电气作业。</p>
+            </div>
+            <div class="energy-path">
+              <article class="energy-node energy-node--source">
+                <span>01 · 能源源头</span>
+                <strong id="energy-source">电气设备</strong>
+              </article>
+              <span class="energy-connector" aria-hidden="true">→</span>
+              <article class="energy-node energy-node--route">
+                <span>02 · 暴露路径</span>
+                <strong id="energy-route">作业或意外重新送电</strong>
+              </article>
+              <span class="energy-connector" aria-hidden="true">→</span>
+              <article class="energy-node energy-node--boundary">
+                <span>03 · 控制边界</span>
+                <strong id="energy-boundary">规划隔离、验证无电并防止再送电</strong>
+              </article>
+              <span class="energy-connector" aria-hidden="true">→</span>
+              <article class="energy-node energy-node--outcome">
+                <span>04 · 控制失效时</span>
+                <strong id="energy-outcome">触电 / 电弧 / 二次伤害</strong>
+              </article>
+            </div>
+            <p class="energy-map-caption">示意显示危险路径及其控制点；控制有效时应阻断暴露路径。具体隔离、距离及作业要求须依据现场条件、当地法规和胜任人员的评估确定。</p>
+            <div class="scenario-controls">
+              <h4>现场控制重点</h4>
+              <ol id="scenario-controls-list" aria-live="polite">
+                <li>作业前识别并隔离电气、机械、液压、气动等所有相关能量源。</li>
+                <li>由胜任人员确认电源已断开并验证无电；采取措施防止意外重新送电。</li>
+                <li>若无法证明人员胜任，不得独立作业；需要时由胜任人员监督。</li>
+              </ol>
+            </div>
           </div>
         </div>
+        <p class="source-note">资料依据：UK HSE《Electrical safety》《Work on electrical equipment, machinery or installations》《Work near electricity》及各情景对应的官方子页面。资源索引区标注本次实际读取状态。</p>
       </div>
     </section>
 
