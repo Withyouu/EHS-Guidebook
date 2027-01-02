@@ -406,6 +406,8 @@ button, input, select, textarea {
 .portal-meta-label {
   font-size: 0.82rem;
   color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .portal-meta-value {

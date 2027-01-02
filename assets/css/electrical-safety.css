@@ -126,7 +126,11 @@
   gap: 6px;
   overflow-x: auto;
   padding: 10px 0;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+}
+
+.chapter-nav__inner::-webkit-scrollbar {
+  display: none;
 }
 
 .chapter-pill {
@@ -724,6 +728,42 @@
     min-height: 0;
     gap: 10px;
   }
+}
+
+.isolation-figure {
+  margin: 22px 0 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-xs);
+}
+
+.isolation-figure__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.isolation-figure__note {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.isolation-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-sm);
+}
+
+.isolation-figure__caption {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
 }
 
 @media print {

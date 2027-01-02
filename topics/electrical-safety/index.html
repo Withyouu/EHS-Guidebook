@@ -183,6 +183,60 @@
           </article>
         </div>
 
+        <figure class="isolation-figure" aria-label="安全隔离与断电控制边界定性示意图">
+          <div class="isolation-figure__head">
+            <span class="eyebrow-mono">SCHEMATIC · SAFE ISOLATION</span>
+            <span class="isolation-figure__note">仅供定性示意，非法定距离或电压标准值</span>
+          </div>
+          <svg class="isolation-svg" viewBox="0 0 880 202" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="电源经隔离开关断开并上锁、验证无电后再进行设备作业的示意图">
+            <!-- Background track -->
+            <rect x="8" y="8" width="864" height="186" rx="6" fill="#162026"/>
+
+            <!-- Zone 1: Live Supply -->
+            <rect x="30" y="54" width="166" height="72" rx="4" fill="#2E1D1C" stroke="#E5483D" stroke-width="1.8"/>
+            <text x="113" y="82" fill="#FCA5A0" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">01 · LIVE SUPPLY</text>
+            <text x="113" y="106" fill="#FFFFFF" font-family="Noto Sans SC, sans-serif" font-size="14" font-weight="700" text-anchor="middle">电源 / 上游能量</text>
+
+            <!-- Live conductor to switch -->
+            <line x1="196" y1="90" x2="256" y2="90" stroke="#E5483D" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="256" cy="90" r="6" fill="#E5483D"/>
+
+            <!-- Zone 2: Open Switch + Lockout -->
+            <rect x="242" y="28" width="176" height="128" rx="4" fill="#26221C" stroke="#E8BA97" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <text x="330" y="48" fill="#E8BA97" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" text-anchor="middle">02 · ISOLATE &amp; LOCK</text>
+            <!-- Open switch blade -->
+            <line x1="256" y1="90" x2="314" y2="62" stroke="#E8BA97" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="348" cy="90" r="6" fill="#162026" stroke="#9AC9C4" stroke-width="2.5"/>
+            <!-- Padlock icon -->
+            <rect x="316" y="106" width="28" height="22" rx="3" fill="#C45D14"/>
+            <path d="M322 106 V99 C322 94.5 325.6 91 330 91 C334.4 91 338 94.5 338 99 V106" stroke="#F9EBE0" stroke-width="2.4" fill="none"/>
+            <circle cx="330" cy="117" r="2.5" fill="#162026"/>
+            <text x="330" y="146" fill="#F9EBE0" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="600" text-anchor="middle">断开并防止再送电</text>
+
+            <!-- Dead conductor to test point -->
+            <line x1="354" y1="90" x2="462" y2="90" stroke="#4DC4B8" stroke-width="3.5" stroke-dasharray="6 4"/>
+
+            <!-- Zone 3: Verify Dead -->
+            <rect x="462" y="54" width="166" height="72" rx="4" fill="#18302F" stroke="#4DC4B8" stroke-width="1.8"/>
+            <text x="545" y="82" fill="#9AC9C4" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">03 · VERIFY DEAD</text>
+            <text x="545" y="106" fill="#FFFFFF" font-family="Noto Sans SC, sans-serif" font-size="14" font-weight="700" text-anchor="middle">确认已断开并无电</text>
+
+            <!-- Dead conductor to work zone -->
+            <line x1="628" y1="90" x2="684" y2="90" stroke="#4DC4B8" stroke-width="3.5" stroke-linecap="round"/>
+
+            <!-- Zone 4: Work Zone -->
+            <rect x="684" y="54" width="166" height="72" rx="4" fill="#202D35" stroke="#9AC9C4" stroke-width="1.8"/>
+            <text x="767" y="82" fill="#B6C1C8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">04 · WORK AREA</text>
+            <text x="767" y="106" fill="#FFFFFF" font-family="Noto Sans SC, sans-serif" font-size="14" font-weight="700" text-anchor="middle">胜任人员开展作业</text>
+
+            <!-- Footer warning line inside SVG -->
+            <text x="30" y="182" fill="#B6C1C8" font-family="Noto Sans SC, sans-serif" font-size="10.5">注意：同时排查机械、液压、气动等其他关联能量源；有疑问时立即停止作业。</text>
+          </svg>
+          <figcaption class="isolation-figure__caption">
+            示意图对应 <a class="source-link" href="https://www.hse.gov.uk/electricity/precautions.htm" target="_blank" rel="noopener noreferrer">UK HSE《Work on electrical equipment, machinery or installations》↗</a> 的基本隔离原则。
+          </figcaption>
+        </figure>
+
         <div class="timeline-grid" style="margin-top:20px">
           <article class="timeline-card">
             <div class="timeline-card__period">触电 / 烧伤</div>

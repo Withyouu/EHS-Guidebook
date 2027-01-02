@@ -143,7 +143,11 @@
   gap: 6px;
   overflow-x: auto;
   padding: 10px 0;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+}
+
+.chapter-nav__inner::-webkit-scrollbar {
+  display: none;
 }
 
 .chapter-pill {
