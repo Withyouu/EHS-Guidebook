@@ -91,23 +91,49 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23162026'/%3E%3Crect x='0' y='27' width='32' height='5' fill='%23C45D14'/%3E%3Ctext x='16' y='20' font-family='monospace' font-size='11' font-weight='700' text-anchor='middle' fill='%23FFFFFF'%3EEHS%3C/text%3E%3C/svg%3E">
 ```
 
-### 2. 双层吸顶导航下的锚点偏移
+### 2. 专题页顶栏右上角导航（`#primary-nav`）
 
-专题页同时拥有顶栏（`--nav-height: 64px`）与吸顶章节导航，因此所有带 `id` 的章节必须设置：
+所有专题页顶栏统一采用 **`← 返回专题库` + 本专题 3–4 个核心模块锚点**，不要堆叠“上一专题”等跨页链接：
+
+```html
+<nav class="nav-links" id="primary-nav" aria-label="主导航">
+  <a href="../../index.html" class="nav-link">← 返回专题库</a>
+  <a href="#core-module" class="nav-link is-active">核心交互</a>
+  <a href="#key-controls" class="nav-link">控制要点</a>
+  <a href="#checklist" class="nav-link">现场核查</a>
+  <a href="#resources" class="nav-link">官方资源</a>
+</nav>
+```
+
+### 3. 双层吸顶导航下的锚点偏移与移动端滚动条隐藏
+
+专题页同时拥有顶栏（`--nav-height: 64px`）与吸顶章节导航，因此所有带 `id` 的章节必须设置锚点偏移，且 `.chapter-nav__inner` 必须隐藏原生横向滚动条：
 
 ```css
 .guide-section {
   scroll-margin-top: calc(var(--nav-height) + 74px);
 }
+
+.chapter-nav__inner {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px 0;
+  scrollbar-width: none;
+}
+
+.chapter-nav__inner::-webkit-scrollbar {
+  display: none;
+}
 ```
 
-### 3. `localStorage` 自查清单命名约定
+### 4. `localStorage` 自查清单命名约定
 
 ```js
 const STORAGE_KEY = 'ehs_<slug>_checklist_v1'; // 例：ehs_confined_spaces_checklist_v1
 ```
 
-### 4. 外链安全属性
+### 5. 外链安全属性
 
 所有跳转外部官方源站的 `<a>` 标签必须包含：
 
@@ -115,7 +141,7 @@ const STORAGE_KEY = 'ehs_<slug>_checklist_v1'; // 例：ehs_confined_spaces_chec
 target="_blank" rel="noopener noreferrer"
 ```
 
-### 5. 标准合规免责声明（页脚必含）
+### 6. 标准合规免责声明（页脚必含）
 
 ```text
 本站点仅供安全学习与内部交流参考，实际作业必须遵循当地现行法律法规及企业书面风险评估。
